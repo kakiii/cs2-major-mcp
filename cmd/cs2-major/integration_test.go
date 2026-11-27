@@ -39,6 +39,17 @@ func TestBuiltCLIAndMCP(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer session.Close()
+	for _, input := range []map[string]any{
+		{"major": "2026othermajor", "stage": 1},
+		{"major": "2026singaporemajor", "stage": 4},
+		{"major": "2026singaporemajor"},
+		{"major": "2026singaporemajor", "stage": 1, "seed": 42},
+	} {
+		result, err := session.CallTool(ctx, &mcp.CallToolParams{Name: "analyze_swiss", Arguments: input})
+		if err != nil || !result.IsError {
+			t.Fatalf("expected an invalid analyze_swiss argument error for %v: %+v (%v)", input, result, err)
+		}
+	}
 
 	for _, tc := range []struct {
 		args  []string

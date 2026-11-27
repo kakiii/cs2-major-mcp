@@ -29,9 +29,26 @@ the executable:
 }
 ```
 
-The tools are `stage_status(stage)`, `score_pickem(stage, card)`, and
-`simulate_pickem(stage, card?, trials?, seed?)`. Pass the stage and card as
-JSON objects.
+For Singapore, call `analyze_swiss` with these arguments. Set `stage` to 1, 2 or 3.
+
+```json
+{"major": "2026singaporemajor", "stage": 1}
+```
+
+The tool gets the seeds and finished series from Liquipedia. It returns the
+standings with Buchholz, the remaining matches, per-team outcome estimates and
+a suggested Pick'em card. It includes the source page, revision and fetch time.
+The tool checks for a new stage revision at most once every 30 seconds.
+It reports an error if seed data is missing or published matches conflict with
+the Swiss rules.
+
+Stage 1 uses equal map odds. Stages 2 and 3 use map odds estimated from
+[Valve's pre-event VRS points](https://github.com/ValveSoftware/counter-strike_regional_standings/blob/f8c55f250fdef796d708aa32814587932154fa04/invitation/2026/standings_global_2026_11_02.md).
+All Stage 3 series use best-of-three. The forecast starts each unfinished series
+at its initial odds. The schedule and results data comes from [Liquipedia](https://liquipedia.net/counterstrike/PGL/2026/Singapore).
+
+For local data, call `stage_status(stage)`, `score_pickem(stage, card)` or
+`simulate_pickem(stage, card?, trials?, seed?)`. Pass the stage and card as JSON objects.
 
 ## Inputs and outputs
 
@@ -57,8 +74,9 @@ JSON objects.
 ## Code and tests
 
 - `cmd/cs2-major` contains argument handling, JSON file access and the MCP
-  server. Its integration test calls all three tools through the built binary.
+  server. Its integration test calls the tools through the built binary.
 - `internal/major` contains Swiss pairings, Buchholz, scoring and simulation.
+- `internal/singapore` reads Singapore Major data from the Liquipedia API.
 - `examples` contains JSON inputs. Engine replay fixtures are in
   `internal/major/testdata`.
 
