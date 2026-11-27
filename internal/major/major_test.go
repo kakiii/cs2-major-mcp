@@ -139,9 +139,13 @@ func TestPickem(t *testing.T) {
 	if err != nil || !reflect.DeepEqual(a, b) {
 		t.Fatalf("simulation changed between calls: %v", err)
 	}
+	atLeastFive := 0.0
+	for _, odds := range a.Card.ScoreProbability[5:] {
+		atLeastFive += odds
+	}
 	if a.Teams["Ninjas in Pyjamas"]["three_zero"] != 1 ||
 		a.Teams["DENDELE"]["zero_three"] != 1 ||
-		math.Abs(a.Card.ProbabilityAtLeastFive-sumOdds(a.Card.ScoreProbability[5:])) > 1e-12 {
+		math.Abs(a.Card.ProbabilityAtLeastFive-atLeastFive) > 1e-12 {
 		t.Fatalf("simulation disagrees with confirmed results or card odds: %+v", a)
 	}
 	if _, err := ScoreCard(stage, a.SuggestedCard); err != nil {
@@ -151,12 +155,4 @@ func TestPickem(t *testing.T) {
 	if _, err := ScoreCard(stage, card); err == nil {
 		t.Fatal("expected duplicate picks to fail")
 	}
-}
-
-func sumOdds(odds []float64) float64 {
-	total := 0.0
-	for _, p := range odds {
-		total += p
-	}
-	return total
 }

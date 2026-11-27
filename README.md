@@ -38,7 +38,7 @@ JSON objects.
 - List 16 unique teams from highest to lowest initial seed. Supply results in
   round order. Each result names the winner and loser of a finished series.
   You can supply some results for the last round and see its remaining matches.
-- Set `all_bo3` for a stage that uses best-of-three throughout. Otherwise,
+- Set `all_bo3` for a stage that uses best-of-three for all matches. Otherwise,
   advancement and elimination matches are best-of-three and other matches are
   best-of-one. A result outside the generated schedule stops the call and reports
   the conflicting round and pairings.
@@ -49,10 +49,10 @@ JSON objects.
   and a signed 64-bit seed. Each release produces the same result for the same
   input and seed. For clients that parse JSON numbers as JavaScript numbers,
   keep the seed within ±9,007,199,254,740,991.
-- Supply a numeric rating for every team to use rating-based map odds. Omit
-  ratings for equal map odds. A suggested card maximizes the expected number of
-  correct picks. The probability of getting at least five applies to the card
-  supplied to the simulator.
+- Supply a numeric rating for every team to use rating-based map odds. If there
+  are no ratings, the map odds are equal. A suggested card maximizes the expected
+  number of correct picks. The probability of getting at least five applies to
+  the card supplied to the simulator.
 
 ## Code and tests
 
