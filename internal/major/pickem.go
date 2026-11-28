@@ -4,8 +4,10 @@ import (
 	"fmt"
 	"math"
 	"math/rand/v2"
+	"runtime"
 	"slices"
 	"strings"
+	"sync"
 )
 
 const (
@@ -122,51 +124,88 @@ func Simulate(stage Stage, trials, seed int64, card *Card) (Simulation, error) {
 		}
 	}
 
+	matchesLeft := matchesPerStage
+	for _, round := range stage.Rounds {
+		matchesLeft -= len(round)
+	}
+	// Each trial uses one draw per remaining match. Keep draws in trial order.
 	rng := rand.New(rand.NewPCG(uint64(seed), 0))
-	var counts [teamCount][4]int
-	var scores [11]int
-	for range trials {
-		s := start
-		for len(s.pending) > 0 {
-			for _, m := range s.pending {
-				gap := s.ratings[m.a] - s.ratings[m.b]
-				p := (1 + math.Tanh(math.Ln10*(gap/800))) / 2
-				if m.bestOf == 3 {
-					p = p * p * (3 - 2*p)
+	draws := make([]float64, int(trials)*matchesLeft)
+	for i := range draws {
+		draws[i] = rng.Float64()
+	}
+
+	type tally struct {
+		teams  [teamCount][4]int
+		scores [11]int
+	}
+	workerCount := min(int(trials), runtime.GOMAXPROCS(0))
+	batches := make([]tally, workerCount)
+	var workers sync.WaitGroup
+	for i := range batches {
+		first := int(trials) * i / workerCount
+		end := int(trials) * (i + 1) / workerCount
+		batchDraws := draws[first*matchesLeft : end*matchesLeft]
+		workers.Go(func() {
+			batch := &batches[i]
+			for range end - first {
+				s := start
+				for len(s.pending) > 0 {
+					for _, m := range s.pending {
+						gap := s.ratings[m.a] - s.ratings[m.b]
+						p := (1 + math.Tanh(math.Ln10*(gap/800))) / 2
+						if m.bestOf == 3 {
+							p = p * p * (3 - 2*p)
+						}
+						if batchDraws[0] < p {
+							s.recordWin(m.a, m.b)
+						} else {
+							s.recordWin(m.b, m.a)
+						}
+						batchDraws = batchDraws[1:]
+					}
+					s.round++
+					s.schedule()
 				}
-				if rng.Float64() < p {
-					s.recordWin(m.a, m.b)
-				} else {
-					s.recordWin(m.b, m.a)
+				correct := 0
+				for i, r := range s.records {
+					category := r.category()
+					batch.teams[i][category]++
+					if pick, present := picks[i]; present && pick == category {
+						correct++
+					}
 				}
+				batch.scores[correct]++
 			}
-			s.round++
-			s.schedule()
-		}
-		correct := 0
-		for i, r := range s.records {
-			category := r.category()
-			counts[i][category]++
-			if pick, present := picks[i]; present && pick == category {
-				correct++
+		})
+	}
+	workers.Wait()
+
+	var totals tally
+	for _, batch := range batches {
+		for team, counts := range batch.teams {
+			for category, count := range counts {
+				totals.teams[team][category] += count
 			}
 		}
-		scores[correct]++
+		for score, count := range batch.scores {
+			totals.scores[score] += count
+		}
 	}
 
 	out := Simulation{Trials: trials, Seed: seed, Teams: make(map[string]map[string]float64, teamCount)}
 	for i, team := range start.teams {
 		odds := make(map[string]float64, len(categories))
 		for category, name := range categories {
-			odds[name] = float64(counts[i][category]) / float64(trials)
+			odds[name] = float64(totals.teams[i][category]) / float64(trials)
 		}
 		out.Teams[team] = odds
 	}
-	out.SuggestedCard = suggestCard(start.teams, counts)
+	out.SuggestedCard = suggestCard(start.teams, totals.teams)
 	if card != nil {
 		out.Card = &CardOdds{}
 		atLeastFive := 0
-		for correct, count := range scores {
+		for correct, count := range totals.scores {
 			out.Card.ScoreProbability[correct] = float64(count) / float64(trials)
 			if correct >= 5 {
 				atLeastFive += count

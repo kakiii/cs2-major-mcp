@@ -5,6 +5,7 @@ import (
 	"math"
 	"os"
 	"reflect"
+	"runtime"
 	"slices"
 	"strings"
 	"testing"
@@ -131,13 +132,16 @@ func TestPickem(t *testing.T) {
 		score.Picks["PVISION"] != "missed" || score.Picks["FaZe"] != "pending" {
 		t.Fatalf("unexpected score: %+v, %v", score, err)
 	}
-	a, err := Simulate(stage, 200, 42, &card)
+	previousWorkers := runtime.GOMAXPROCS(1)
+	t.Cleanup(func() { runtime.GOMAXPROCS(previousWorkers) })
+	a, err := Simulate(stage, 203, 42, &card)
 	if err != nil {
 		t.Fatal(err)
 	}
-	b, err := Simulate(stage, 200, 42, &card)
+	runtime.GOMAXPROCS(4)
+	b, err := Simulate(stage, 203, 42, &card)
 	if err != nil || !reflect.DeepEqual(a, b) {
-		t.Fatalf("simulation changed between calls: %v", err)
+		t.Fatalf("simulation changed with the worker count: %v", err)
 	}
 	atLeastFive := 0.0
 	for _, odds := range a.Card.ScoreProbability[5:] {

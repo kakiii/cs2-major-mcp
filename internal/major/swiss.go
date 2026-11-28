@@ -8,7 +8,10 @@ import (
 	"strings"
 )
 
-const teamCount = 16
+const (
+	teamCount       = 16
+	matchesPerStage = 33
+)
 
 type Stage struct {
 	Teams   []string            `json:"teams"`
