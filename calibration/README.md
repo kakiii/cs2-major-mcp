@@ -84,22 +84,54 @@ regression, and shallow gradient-boosted trees. It uses the data from [PR #4 at
 `c44beda`](https://github.com/kakiii/cs2-major-mcp/commit/c44beda545472c8f1e1d6d007fc79054d0d4d349).
 The two ML models use the absolute VRS gap, series format, stage, and round.
 They estimate the higher-rated team's chance of winning. Teams with equal
-ratings get equal odds. The model settings are fixed across all folds,
-including the first forward-only fold, which trains on Shanghai alone.
+ratings get equal odds. The original logistic and tree models use the same
+settings in every fold.
 
-The JSON report lists the baseline revision, dataset SHA-256, model settings,
-and the training and test Majors for each fold. It includes sample counts,
-log loss, Brier score, and differences from VRS by Major and series format.
-Lower scores and negative differences are better.
+### Model tuning and recent results
+
+Use the calibrated VRS model as the baseline. Fit its scale on the training
+Majors in each fold. For the tuned models, use a small parameter grid and select
+by mean validation log loss. Each inner fold trains on earlier Majors and
+validates on the next training Major. The outer fold scores a separate Major.
+The first forward-only fold has Shanghai as its only training Major. It uses
+the original ML settings and zero weight for recent results.
+
+The VRS variant updates each team's form from the difference between its
+actual and expected wins. Divide the sum of differences by the number of
+completed series plus four before adjusting the next prediction's log odds.
+Update form after each full round, starting from zero at each event. This uses
+results available before each round of the replay and tests a forecast for an
+already known pairing.
+
+Rocha used pre-match team differences, regularized logistic regression, and
+chronological evaluation for professional CS2. Groll et al. combined historical
+team strength with a second prediction model for international football. This
+benchmark borrows the use of pre-match inputs, chronological evaluation, and
+a rating as the starting point for an adjustment. The inner and outer splits
+follow the distinction between tuning and evaluation in Varma and Simon.
+[Rocha (2026)](https://hdl.handle.net/20.500.14289/24370),
+[Groll et al. (2019)](https://doi.org/10.1515/jqas-2018-0060),
+[Varma and Simon (2006)](https://pmc.ncbi.nlm.nih.gov/articles/PMC1397873/).
+
+The JSON report lists the baseline revision, dataset SHA-256, inner and outer
+folds, parameter grid, and each fold's selected settings. It includes sample
+counts, log loss, Brier score, and differences from VRS by Major and series
+format. Lower scores and negative differences are better.
 
 | Model | Leave-one-Major-out log loss (363) | Brier | Forward-only log loss (297) | Brier |
 |---|---:|---:|---:|---:|
 | Calibrated VRS | 0.6632 | 0.2330 | **0.6821** | **0.2400** |
+| VRS with recent results | 0.6648 | 0.2342 | 0.6863 | 0.2420 |
 | Logistic regression | 0.6857 | 0.2420 | 0.7705 | 0.2652 |
-| Shallow boosted trees | **0.6584** | **0.2322** | 0.7291 | 0.2590 |
+| Tuned logistic regression | 0.6679 | 0.2365 | 0.7589 | 0.2597 |
+| Shallow boosted trees | 0.6584 | **0.2322** | 0.7291 | 0.2590 |
+| Tuned shallow boosted trees | **0.6576** | 0.2324 | 0.7250 | 0.2568 |
 
-Keep the calibrated VRS model. The tree model lowered leave-one-Major-out log
-loss by 0.0048. In forward-only testing, it increased log loss by 0.0470. The
-largest gap came from Austin, the first forward-only test. The tree model had
-lower log loss than VRS at Cologne. These results cover two fixed model
-configurations on four historical Majors and measure series probabilities.
+Keep the calibrated VRS model. Tuning improved forward-only log loss for both
+ML models. Both still scored above VRS. Every fold with inner validation
+selected `C=0.03` for logistic regression and 25 depth-one trees for boosting.
+The recent-results adjustment helped at Cologne and hurt at Budapest. The
+tuned tree lowered leave-one-Major-out log loss by 0.0056, with a larger
+improvement in BO3 series. The chronological comparison is the closer match
+to predicting a future Major. The results are exploratory because the
+benchmark reuses the same four historical Majors.
