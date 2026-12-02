@@ -7,13 +7,22 @@ evaluation.
 
 ## Reproduce
 
-From the repository root, with Python 3.10+ and no third-party packages:
+Use uv with Python 3.15. Install the locked tools and run the backtest and tests
+from the repository root:
 
 ```sh
-python3 calibration/backtest.py
-python3 -m unittest discover -s calibration
-# Optional: regenerate the CSV from pinned revisions (requires network).
-python3 calibration/build_dataset.py --cache /tmp/cs2-major-calibration-sources
+cd calibration
+uv sync --locked
+uv run --no-sync python backtest.py
+uv run --no-sync python -m unittest discover
+```
+
+The backtest and CI tests read the committed `swiss.csv` without fetching match
+data. To rebuild the CSV, run the following command separately. It fetches the
+pinned sources only when they are missing from the cache.
+
+```sh
+uv run --no-sync python build_dataset.py --cache /tmp/cs2-major-calibration-sources
 ```
 
 The dataset contains match facts rather than copies of source articles.
