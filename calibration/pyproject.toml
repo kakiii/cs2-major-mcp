@@ -2,10 +2,10 @@
 name = "cs2-major-calibration"
 version = "0.1.0"
 requires-python = ">=3.15,<3.16"
-dependencies = ["mwparserfromhell", "scikit-learn"]
+dependencies = ["mwparserfromhell", "scikit-learn==1.9.1"]
 
 [dependency-groups]
-dev = ["pytest", "ruff", "ty"]
+dev = ["pytest==9.2.0", "ruff", "ty"]
 
 [tool.uv]
 package = false

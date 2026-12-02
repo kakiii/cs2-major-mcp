@@ -39,12 +39,12 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "mwparserfromhell" },
-    { name = "scikit-learn" },
+    { name = "scikit-learn", specifier = "==1.9.1" },
 ]
 
 [package.metadata.requires-dev]
 dev = [
-    { name = "pytest" },
+    { name = "pytest", specifier = "==9.2.0" },
     { name = "ruff" },
     { name = "ty" },
 ]
