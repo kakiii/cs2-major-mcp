@@ -14,9 +14,11 @@ import (
 )
 
 const (
-	Event       = "2026singaporemajor"
-	wiki        = "https://liquipedia.net/counterstrike/"
-	vrsSnapshot = "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/f8c55f250fdef796d708aa32814587932154fa04/invitation/2026/standings_global_2026_11_02.md"
+	Event = "2026singaporemajor"
+	// See calibration/README.md for the held-out comparison and fit.
+	calibratedVRSScale = 0.26
+	wiki               = "https://liquipedia.net/counterstrike/"
+	vrsSnapshot        = "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/f8c55f250fdef796d708aa32814587932154fa04/invitation/2026/standings_global_2026_11_02.md"
 )
 
 type Client struct {
@@ -39,6 +41,7 @@ type Analysis struct {
 	Source     provenance       `json:"source"`
 	Model      string           `json:"model"`
 	RatingsURL string           `json:"ratings_url,omitempty"`
+	VRSScale   *float64         `json:"vrs_scale,omitempty"`
 	Status     major.Status     `json:"status"`
 	Simulation major.Simulation `json:"simulation"`
 }
@@ -99,6 +102,10 @@ func (c *Client) Analyze(ctx context.Context, event string, stage int) (Analysis
 			delete(remaining, pair)
 		}
 	}
+	if stage > 1 {
+		scale := calibratedVRSScale
+		input.VRSScale = &scale
+	}
 	simulation, err := major.Simulate(input, major.DefaultTrials, 0, nil)
 	if err != nil {
 		return Analysis{}, err
@@ -113,7 +120,8 @@ func (c *Client) Analyze(ctx context.Context, event string, stage int) (Analysis
 		Model: "equal map odds", Status: status, Simulation: simulation,
 	}
 	if stage > 1 {
-		out.Model = "estimated map odds from pre-event VRS points"
+		out.Model = "historically calibrated map odds from pre-event VRS points"
+		out.VRSScale = input.VRSScale
 		out.RatingsURL = vrsSnapshot
 	}
 	return out, nil

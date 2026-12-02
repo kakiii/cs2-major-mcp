@@ -108,6 +108,17 @@ func ScoreCard(stage Stage, card Card) (Score, error) {
 	return out, nil
 }
 
+func seriesWinProbability(gap float64, bestOf int, scale float64) float64 {
+	if scale == 0 {
+		return 0.5
+	}
+	p := (1 + math.Tanh(math.Ln10*(gap*scale/800))) / 2
+	if bestOf == 3 {
+		return p * p * (3 - 2*p)
+	}
+	return p
+}
+
 func Simulate(stage Stage, trials, seed int64, card *Card) (Simulation, error) {
 	if trials < 1 || trials > MaxTrials {
 		return Simulation{}, fmt.Errorf("trials must be between 1 and %d", MaxTrials)
@@ -153,10 +164,7 @@ func Simulate(stage Stage, trials, seed int64, card *Card) (Simulation, error) {
 				for len(s.pending) > 0 {
 					for _, m := range s.pending {
 						gap := s.ratings[m.a] - s.ratings[m.b]
-						p := (1 + math.Tanh(math.Ln10*(gap/800))) / 2
-						if m.bestOf == 3 {
-							p = p * p * (3 - 2*p)
-						}
+						p := seriesWinProbability(gap, m.bestOf, s.vrsScale)
 						if batchDraws[0] < p {
 							s.recordWin(m.a, m.b)
 						} else {

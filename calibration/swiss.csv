@@ -1,0 +1,364 @@
+event,stage,round,best_of,team_a,team_b,winner,vrs_a,vrs_b,source_revision,vrs_date
+shanghai-2024,1,1,1,furia,gamerlegion,gamerlegion,1593,1114,3012581,2024_11_06
+shanghai-2024,1,1,1,virtus.pro,mibr,mibr,1451,1172,3012581,2024_11_06
+shanghai-2024,1,1,1,liquid,cloud9,liquid,1544,1030,3012581,2024_11_06
+shanghai-2024,1,1,1,complexity,flyquest,flyquest,1468,1274,3012581,2024_11_06
+shanghai-2024,1,1,1,big,passion ua,big,1314,999,3012581,2024_11_06
+shanghai-2024,1,1,1,fnatic,wildcard,wildcard,1209,1112,3012581,2024_11_06
+shanghai-2024,1,1,1,the mongolz,rare atom,the mongolz,1716,857,3012581,2024_11_06
+shanghai-2024,1,1,1,pain,imperial,pain,1402,1148,3012581,2024_11_06
+shanghai-2024,1,2,1,big,flyquest,flyquest,1314,1274,3012581,2024_11_06
+shanghai-2024,1,2,1,the mongolz,mibr,the mongolz,1716,1172,3012581,2024_11_06
+shanghai-2024,1,2,1,liquid,wildcard,liquid,1544,1112,3012581,2024_11_06
+shanghai-2024,1,2,1,pain,gamerlegion,gamerlegion,1402,1114,3012581,2024_11_06
+shanghai-2024,1,2,1,fnatic,cloud9,cloud9,1209,1030,3012581,2024_11_06
+shanghai-2024,1,2,1,complexity,passion ua,passion ua,1468,999,3012581,2024_11_06
+shanghai-2024,1,2,1,virtus.pro,rare atom,virtus.pro,1451,857,3012581,2024_11_06
+shanghai-2024,1,2,1,furia,imperial,furia,1593,1148,3012581,2024_11_06
+shanghai-2024,1,3,3,liquid,flyquest,liquid,1544,1274,3012581,2024_11_06
+shanghai-2024,1,3,3,gamerlegion,the mongolz,the mongolz,1114,1716,3012581,2024_11_06
+shanghai-2024,1,3,1,big,virtus.pro,big,1314,1451,3012581,2024_11_06
+shanghai-2024,1,3,1,mibr,passion ua,passion ua,1172,999,3012581,2024_11_06
+shanghai-2024,1,3,1,furia,wildcard,furia,1593,1112,3012581,2024_11_06
+shanghai-2024,1,3,1,pain,cloud9,pain,1402,1030,3012581,2024_11_06
+shanghai-2024,1,3,3,rare atom,fnatic,rare atom,857,1209,3012581,2024_11_06
+shanghai-2024,1,3,3,complexity,imperial,complexity,1468,1148,3012581,2024_11_06
+shanghai-2024,1,4,3,big,furia,furia,1314,1593,3012581,2024_11_06
+shanghai-2024,1,4,3,flyquest,pain,pain,1274,1402,3012581,2024_11_06
+shanghai-2024,1,4,3,gamerlegion,passion ua,gamerlegion,1114,999,3012581,2024_11_06
+shanghai-2024,1,4,3,mibr,rare atom,mibr,1172,857,3012581,2024_11_06
+shanghai-2024,1,4,3,cloud9,complexity,complexity,1030,1468,3012581,2024_11_06
+shanghai-2024,1,4,3,wildcard,virtus.pro,wildcard,1112,1451,3012581,2024_11_06
+shanghai-2024,1,5,3,big,complexity,big,1314,1468,3012581,2024_11_06
+shanghai-2024,1,5,3,flyquest,mibr,mibr,1274,1172,3012581,2024_11_06
+shanghai-2024,1,5,3,passion ua,wildcard,wildcard,999,1112,3012581,2024_11_06
+shanghai-2024,2,1,1,g2,the mongolz,the mongolz,1970,1716,3013677,2024_11_06
+shanghai-2024,2,1,1,natus vincere,liquid,natus vincere,1887,1544,3013677,2024_11_06
+shanghai-2024,2,1,1,vitality,gamerlegion,vitality,1817,1114,3013677,2024_11_06
+shanghai-2024,2,1,1,spirit,furia,furia,1843,1593,3013677,2024_11_06
+shanghai-2024,2,1,1,mouz,pain,mouz,1678,1402,3013677,2024_11_06
+shanghai-2024,2,1,1,faze,wildcard,faze,1605,1112,3013677,2024_11_06
+shanghai-2024,2,1,1,heroic,big,heroic,1603,1314,3013677,2024_11_06
+shanghai-2024,2,1,1,3dmax,mibr,mibr,1367,1172,3013677,2024_11_06
+shanghai-2024,2,2,1,vitality,furia,vitality,1817,1593,3013677,2024_11_06
+shanghai-2024,2,2,1,mouz,the mongolz,the mongolz,1678,1716,3013677,2024_11_06
+shanghai-2024,2,2,1,natus vincere,mibr,mibr,1887,1172,3013677,2024_11_06
+shanghai-2024,2,2,1,faze,heroic,heroic,1605,1603,3013677,2024_11_06
+shanghai-2024,2,2,1,liquid,gamerlegion,liquid,1544,1114,3013677,2024_11_06
+shanghai-2024,2,2,1,spirit,wildcard,spirit,1843,1112,3013677,2024_11_06
+shanghai-2024,2,2,1,g2,big,g2,1970,1314,3013677,2024_11_06
+shanghai-2024,2,2,1,3dmax,pain,3dmax,1367,1402,3013677,2024_11_06
+shanghai-2024,2,3,3,mibr,vitality,vitality,1172,1817,3013677,2024_11_06
+shanghai-2024,2,3,3,the mongolz,heroic,the mongolz,1716,1603,3013677,2024_11_06
+shanghai-2024,2,3,1,natus vincere,spirit,spirit,1887,1843,3013677,2024_11_06
+shanghai-2024,2,3,1,furia,liquid,liquid,1593,1544,3013677,2024_11_06
+shanghai-2024,2,3,1,g2,3dmax,g2,1970,1367,3013677,2024_11_06
+shanghai-2024,2,3,1,mouz,faze,faze,1678,1605,3013677,2024_11_06
+shanghai-2024,2,3,3,gamerlegion,wildcard,gamerlegion,1114,1112,3013677,2024_11_06
+shanghai-2024,2,3,3,big,pain,pain,1314,1402,3013677,2024_11_06
+shanghai-2024,2,4,3,g2,faze,g2,1970,1605,3013677,2024_11_06
+shanghai-2024,2,4,3,mibr,liquid,liquid,1172,1544,3013677,2024_11_06
+shanghai-2024,2,4,3,heroic,spirit,spirit,1603,1843,3013677,2024_11_06
+shanghai-2024,2,4,3,mouz,3dmax,mouz,1678,1367,3013677,2024_11_06
+shanghai-2024,2,4,3,natus vincere,gamerlegion,natus vincere,1887,1114,3013677,2024_11_06
+shanghai-2024,2,4,3,furia,pain,furia,1593,1402,3013677,2024_11_06
+shanghai-2024,2,5,3,mibr,mouz,mouz,1172,1678,3013677,2024_11_06
+shanghai-2024,2,5,3,natus vincere,heroic,heroic,1887,1603,3013677,2024_11_06
+shanghai-2024,2,5,3,furia,faze,faze,1593,1605,3013677,2024_11_06
+austin-2025,1,1,1,complexity,og,og,1542,1082,3147837,2025_05_05
+austin-2025,1,1,1,heroic,chinggis warriors,heroic,1424,1077,3147837,2025_05_05
+austin-2025,1,1,1,b8,imperial,b8,1227,1071,3147837,2025_05_05
+austin-2025,1,1,1,betboom,nemiga,betboom,1120,1060,3147837,2025_05_05
+austin-2025,1,1,1,tyloo,nrg,nrg,1117,1030,3147837,2025_05_05
+austin-2025,1,1,1,lynn vision,legacy,lynn vision,1114,967,3147837,2025_05_05
+austin-2025,1,1,1,wildcard,metizport,wildcard,1113,964,3147837,2025_05_05
+austin-2025,1,1,1,flyquest,fluxo,flyquest,1094,902,3147837,2025_05_05
+austin-2025,1,2,1,heroic,nrg,heroic,1424,1030,3147837,2025_05_05
+austin-2025,1,2,1,b8,og,b8,1227,1082,3147837,2025_05_05
+austin-2025,1,2,1,betboom,flyquest,flyquest,1120,1094,3147837,2025_05_05
+austin-2025,1,2,1,lynn vision,wildcard,wildcard,1114,1113,3147837,2025_05_05
+austin-2025,1,2,1,complexity,fluxo,complexity,1542,902,3147837,2025_05_05
+austin-2025,1,2,1,chinggis warriors,legacy,legacy,1077,967,3147837,2025_05_05
+austin-2025,1,2,1,tyloo,metizport,tyloo,1117,964,3147837,2025_05_05
+austin-2025,1,2,1,imperial,nemiga,nemiga,1071,1060,3147837,2025_05_05
+austin-2025,1,3,3,heroic,flyquest,heroic,1424,1094,3147837,2025_05_05
+austin-2025,1,3,3,b8,wildcard,b8,1227,1113,3147837,2025_05_05
+austin-2025,1,3,1,betboom,legacy,betboom,1120,967,3147837,2025_05_05
+austin-2025,1,3,1,nrg,complexity,nrg,1030,1542,3147837,2025_05_05
+austin-2025,1,3,1,lynn vision,nemiga,nemiga,1114,1060,3147837,2025_05_05
+austin-2025,1,3,1,og,tyloo,og,1082,1117,3147837,2025_05_05
+austin-2025,1,3,3,chinggis warriors,fluxo,chinggis warriors,1077,902,3147837,2025_05_05
+austin-2025,1,3,3,imperial,metizport,imperial,1071,964,3147837,2025_05_05
+austin-2025,1,4,3,og,nrg,og,1082,1030,3147837,2025_05_05
+austin-2025,1,4,3,betboom,wildcard,betboom,1120,1113,3147837,2025_05_05
+austin-2025,1,4,3,flyquest,nemiga,nemiga,1094,1060,3147837,2025_05_05
+austin-2025,1,4,3,imperial,legacy,legacy,1071,967,3147837,2025_05_05
+austin-2025,1,4,3,complexity,tyloo,tyloo,1542,1117,3147837,2025_05_05
+austin-2025,1,4,3,lynn vision,chinggis warriors,lynn vision,1114,1077,3147837,2025_05_05
+austin-2025,1,5,3,nrg,lynn vision,lynn vision,1030,1114,3147837,2025_05_05
+austin-2025,1,5,3,wildcard,legacy,legacy,1113,967,3147837,2025_05_05
+austin-2025,1,5,3,flyquest,tyloo,tyloo,1094,1117,3147837,2025_05_05
+austin-2025,2,1,1,falcons,b8,b8,1927,1227,3147516,2025_05_05
+austin-2025,2,1,1,faze,heroic,faze,1750,1424,3147516,2025_05_05
+austin-2025,2,1,1,3dmax,betboom,3dmax,1671,1120,3147516,2025_05_05
+austin-2025,2,1,1,virtus.pro,og,virtus.pro,1566,1082,3147516,2025_05_05
+austin-2025,2,1,1,pain,nemiga,pain,1345,1060,3147516,2025_05_05
+austin-2025,2,1,1,furia,lynn vision,furia,1192,1114,3147516,2025_05_05
+austin-2025,2,1,1,mibr,legacy,legacy,1183,967,3147516,2025_05_05
+austin-2025,2,1,1,m80,tyloo,tyloo,1060,1117,3147516,2025_05_05
+austin-2025,2,2,1,virtus.pro,b8,virtus.pro,1566,1227,3147516,2025_05_05
+austin-2025,2,2,1,pain,furia,pain,1345,1192,3147516,2025_05_05
+austin-2025,2,2,1,faze,tyloo,faze,1750,1117,3147516,2025_05_05
+austin-2025,2,2,1,3dmax,legacy,legacy,1671,967,3147516,2025_05_05
+austin-2025,2,2,1,falcons,lynn vision,lynn vision,1927,1114,3147516,2025_05_05
+austin-2025,2,2,1,heroic,betboom,heroic,1424,1120,3147516,2025_05_05
+austin-2025,2,2,1,mibr,nemiga,nemiga,1183,1060,3147516,2025_05_05
+austin-2025,2,2,1,m80,og,m80,1060,1082,3147516,2025_05_05
+austin-2025,2,3,3,faze,legacy,legacy,1750,967,3147516,2025_05_05
+austin-2025,2,3,3,pain,virtus.pro,virtus.pro,1345,1566,3147516,2025_05_05
+austin-2025,2,3,1,tyloo,lynn vision,lynn vision,1117,1114,3147516,2025_05_05
+austin-2025,2,3,1,3dmax,nemiga,3dmax,1671,1060,3147516,2025_05_05
+austin-2025,2,3,1,furia,m80,furia,1192,1060,3147516,2025_05_05
+austin-2025,2,3,1,b8,heroic,b8,1227,1424,3147516,2025_05_05
+austin-2025,2,3,3,mibr,betboom,mibr,1183,1120,3147516,2025_05_05
+austin-2025,2,3,3,og,falcons,falcons,1082,1927,3147516,2025_05_05
+austin-2025,2,4,3,pain,lynn vision,pain,1345,1114,3147516,2025_05_05
+austin-2025,2,4,3,faze,3dmax,3dmax,1750,1671,3147516,2025_05_05
+austin-2025,2,4,3,furia,b8,furia,1192,1227,3147516,2025_05_05
+austin-2025,2,4,3,nemiga,m80,nemiga,1060,1060,3147516,2025_05_05
+austin-2025,2,4,3,tyloo,heroic,heroic,1117,1424,3147516,2025_05_05
+austin-2025,2,4,3,falcons,mibr,mibr,1927,1183,3147516,2025_05_05
+austin-2025,2,5,3,nemiga,heroic,nemiga,1060,1424,3147516,2025_05_05
+austin-2025,2,5,3,b8,lynn vision,lynn vision,1227,1114,3147516,2025_05_05
+austin-2025,2,5,3,faze,mibr,faze,1750,1183,3147516,2025_05_05
+austin-2025,3,1,1,vitality,legacy,legacy,2117,967,3151532,2025_05_05
+austin-2025,3,1,1,mouz,virtus.pro,virtus.pro,1930,1566,3151532,2025_05_05
+austin-2025,3,1,1,spirit,pain,spirit,1852,1345,3151532,2025_05_05
+austin-2025,3,1,1,g2,3dmax,3dmax,1830,1671,3151532,2025_05_05
+austin-2025,3,1,1,the mongolz,furia,furia,1800,1192,3151532,2025_05_05
+austin-2025,3,1,1,aurora,faze,aurora,1754,1750,3151532,2025_05_05
+austin-2025,3,1,1,natus vincere,nemiga,natus vincere,1632,1060,3151532,2025_05_05
+austin-2025,3,1,1,liquid,lynn vision,lynn vision,1587,1114,3151532,2025_05_05
+austin-2025,3,2,1,aurora,furia,furia,1754,1192,3151532,2025_05_05
+austin-2025,3,2,1,legacy,virtus.pro,virtus.pro,967,1566,3151532,2025_05_05
+austin-2025,3,2,1,spirit,lynn vision,spirit,1852,1114,3151532,2025_05_05
+austin-2025,3,2,1,natus vincere,3dmax,natus vincere,1632,1671,3151532,2025_05_05
+austin-2025,3,2,1,vitality,nemiga,vitality,2117,1060,3151532,2025_05_05
+austin-2025,3,2,1,mouz,faze,faze,1930,1750,3151532,2025_05_05
+austin-2025,3,2,1,g2,pain,g2,1830,1345,3151532,2025_05_05
+austin-2025,3,2,1,the mongolz,liquid,the mongolz,1800,1587,3151532,2025_05_05
+austin-2025,3,3,3,furia,virtus.pro,furia,1192,1566,3151532,2025_05_05
+austin-2025,3,3,3,spirit,natus vincere,spirit,1852,1632,3151532,2025_05_05
+austin-2025,3,3,1,legacy,faze,faze,967,1750,3151532,2025_05_05
+austin-2025,3,3,1,3dmax,vitality,vitality,1671,2117,3151532,2025_05_05
+austin-2025,3,3,1,aurora,g2,g2,1754,1830,3151532,2025_05_05
+austin-2025,3,3,1,the mongolz,lynn vision,the mongolz,1800,1114,3151532,2025_05_05
+austin-2025,3,3,3,mouz,liquid,mouz,1930,1587,3151532,2025_05_05
+austin-2025,3,3,3,pain,nemiga,pain,1345,1060,3151532,2025_05_05
+austin-2025,3,4,3,the mongolz,faze,faze,1800,1750,3151532,2025_05_05
+austin-2025,3,4,3,virtus.pro,vitality,vitality,1566,2117,3151532,2025_05_05
+austin-2025,3,4,3,natus vincere,g2,natus vincere,1632,1830,3151532,2025_05_05
+austin-2025,3,4,3,legacy,lynn vision,legacy,967,1114,3151532,2025_05_05
+austin-2025,3,4,3,3dmax,pain,pain,1671,1345,3151532,2025_05_05
+austin-2025,3,4,3,aurora,mouz,mouz,1754,1930,3151532,2025_05_05
+austin-2025,3,5,3,legacy,mouz,mouz,967,1930,3151532,2025_05_05
+austin-2025,3,5,3,the mongolz,g2,the mongolz,1800,1830,3151532,2025_05_05
+austin-2025,3,5,3,virtus.pro,pain,pain,1566,1345,3151532,2025_05_05
+budapest-2025,1,1,1,b8,m80,m80,1571,1252,3296139,2025_11_03
+budapest-2025,1,1,1,imperial,rare atom,imperial,1336,1071,3296139,2025_11_03
+budapest-2025,1,1,1,legacy,flyquest,flyquest,1748,1327,3296139,2025_11_03
+budapest-2025,1,1,1,parivision,the huns,parivision,1420,1136,3296139,2025_11_03
+budapest-2025,1,1,1,gamerlegion,fluxo,fluxo,1561,1164,3296139,2025_11_03
+budapest-2025,1,1,1,ninjas in pyjamas,nrg,nrg,1336,1129,3296139,2025_11_03
+budapest-2025,1,1,1,faze,lynn vision,faze,1659,1269,3296139,2025_11_03
+budapest-2025,1,1,1,fnatic,red canids,fnatic,1424,1141,3296139,2025_11_03
+budapest-2025,1,2,1,imperial,flyquest,flyquest,1336,1327,3296139,2025_11_03
+budapest-2025,1,2,1,parivision,m80,m80,1420,1252,3296139,2025_11_03
+budapest-2025,1,2,1,fnatic,fluxo,fluxo,1424,1164,3296139,2025_11_03
+budapest-2025,1,2,1,faze,nrg,nrg,1659,1129,3296139,2025_11_03
+budapest-2025,1,2,1,legacy,rare atom,legacy,1748,1071,3296139,2025_11_03
+budapest-2025,1,2,1,b8,the huns,b8,1571,1136,3296139,2025_11_03
+budapest-2025,1,2,1,gamerlegion,red canids,red canids,1561,1141,3296139,2025_11_03
+budapest-2025,1,2,1,ninjas in pyjamas,lynn vision,ninjas in pyjamas,1336,1269,3296139,2025_11_03
+budapest-2025,1,3,3,flyquest,fluxo,flyquest,1327,1164,3296139,2025_11_03
+budapest-2025,1,3,3,m80,nrg,m80,1252,1129,3296139,2025_11_03
+budapest-2025,1,3,1,legacy,red canids,legacy,1748,1141,3296139,2025_11_03
+budapest-2025,1,3,1,b8,parivision,b8,1571,1420,3296139,2025_11_03
+budapest-2025,1,3,1,fnatic,imperial,fnatic,1424,1336,3296139,2025_11_03
+budapest-2025,1,3,1,faze,ninjas in pyjamas,ninjas in pyjamas,1659,1336,3296139,2025_11_03
+budapest-2025,1,3,3,gamerlegion,rare atom,gamerlegion,1561,1071,3296139,2025_11_03
+budapest-2025,1,3,3,lynn vision,the huns,the huns,1269,1136,3296139,2025_11_03
+budapest-2025,1,4,3,fluxo,ninjas in pyjamas,ninjas in pyjamas,1164,1336,3296139,2025_11_03
+budapest-2025,1,4,3,b8,legacy,b8,1571,1748,3296139,2025_11_03
+budapest-2025,1,4,3,nrg,fnatic,fnatic,1129,1424,3296139,2025_11_03
+budapest-2025,1,4,3,red canids,faze,faze,1141,1659,3296139,2025_11_03
+budapest-2025,1,4,3,parivision,gamerlegion,parivision,1420,1561,3296139,2025_11_03
+budapest-2025,1,4,3,imperial,the huns,imperial,1336,1136,3296139,2025_11_03
+budapest-2025,1,5,3,fluxo,faze,faze,1164,1659,3296139,2025_11_03
+budapest-2025,1,5,3,nrg,imperial,imperial,1129,1336,3296139,2025_11_03
+budapest-2025,1,5,3,parivision,legacy,parivision,1420,1748,3296139,2025_11_03
+budapest-2025,2,1,1,3dmax,fnatic,fnatic,1677,1424,3299146,2025_11_03
+budapest-2025,2,1,1,astralis,ninjas in pyjamas,ninjas in pyjamas,1613,1336,3299146,2025_11_03
+budapest-2025,2,1,1,tyloo,parivision,tyloo,1436,1420,3299146,2025_11_03
+budapest-2025,2,1,1,passion ua,faze,faze,1347,1659,3299146,2025_11_03
+budapest-2025,2,1,1,aurora,m80,aurora,1829,1252,3299146,2025_11_03
+budapest-2025,2,1,1,natus vincere,flyquest,natus vincere,1821,1327,3299146,2025_11_03
+budapest-2025,2,1,1,liquid,b8,b8,1730,1571,3299146,2025_11_03
+budapest-2025,2,1,1,mibr,imperial,imperial,1365,1336,3299146,2025_11_03
+budapest-2025,2,2,1,tyloo,ninjas in pyjamas,ninjas in pyjamas,1436,1336,3299146,2025_11_03
+budapest-2025,2,2,1,natus vincere,imperial,natus vincere,1821,1336,3299146,2025_11_03
+budapest-2025,2,2,1,aurora,faze,faze,1829,1659,3299146,2025_11_03
+budapest-2025,2,2,1,b8,fnatic,b8,1571,1424,3299146,2025_11_03
+budapest-2025,2,2,1,3dmax,flyquest,3dmax,1677,1327,3299146,2025_11_03
+budapest-2025,2,2,1,astralis,m80,m80,1613,1252,3299146,2025_11_03
+budapest-2025,2,2,1,mibr,passion ua,passion ua,1365,1347,3299146,2025_11_03
+budapest-2025,2,2,1,liquid,parivision,parivision,1730,1420,3299146,2025_11_03
+budapest-2025,2,3,3,faze,ninjas in pyjamas,faze,1659,1336,3299146,2025_11_03
+budapest-2025,2,3,3,natus vincere,b8,natus vincere,1821,1571,3299146,2025_11_03
+budapest-2025,2,3,1,tyloo,m80,m80,1436,1252,3299146,2025_11_03
+budapest-2025,2,3,1,passion ua,3dmax,3dmax,1347,1677,3299146,2025_11_03
+budapest-2025,2,3,1,aurora,parivision,parivision,1829,1420,3299146,2025_11_03
+budapest-2025,2,3,1,fnatic,imperial,imperial,1424,1336,3299146,2025_11_03
+budapest-2025,2,3,3,astralis,flyquest,astralis,1613,1327,3299146,2025_11_03
+budapest-2025,2,3,3,liquid,mibr,liquid,1730,1365,3299146,2025_11_03
+budapest-2025,2,4,3,ninjas in pyjamas,parivision,parivision,1336,1420,3299146,2025_11_03
+budapest-2025,2,4,3,imperial,m80,imperial,1336,1252,3299146,2025_11_03
+budapest-2025,2,4,3,b8,3dmax,b8,1571,1677,3299146,2025_11_03
+budapest-2025,2,4,3,fnatic,passion ua,passion ua,1424,1347,3299146,2025_11_03
+budapest-2025,2,4,3,aurora,astralis,astralis,1829,1613,3299146,2025_11_03
+budapest-2025,2,4,3,tyloo,liquid,liquid,1436,1730,3299146,2025_11_03
+budapest-2025,2,5,3,passion ua,m80,passion ua,1347,1252,3299146,2025_11_03
+budapest-2025,2,5,3,liquid,astralis,liquid,1730,1613,3299146,2025_11_03
+budapest-2025,2,5,3,ninjas in pyjamas,3dmax,3dmax,1336,1677,3299146,2025_11_03
+budapest-2025,3,1,1,the mongolz,imperial,imperial,1859,1336,3301671,2025_11_03
+budapest-2025,3,1,1,mouz,parivision,mouz,1795,1420,3301671,2025_11_03
+budapest-2025,3,1,1,spirit,liquid,spirit,1773,1730,3301671,2025_11_03
+budapest-2025,3,1,1,g2,passion ua,g2,1755,1347,3301671,2025_11_03
+budapest-2025,3,1,1,vitality,faze,faze,1908,1659,3301671,2025_11_03
+budapest-2025,3,1,1,pain,3dmax,pain,1555,1677,3301671,2025_11_03
+budapest-2025,3,1,1,furia,natus vincere,furia,1948,1821,3301671,2025_11_03
+budapest-2025,3,1,1,falcons,b8,b8,1869,1571,3301671,2025_11_03
+budapest-2025,3,2,1,g2,pain,g2,1755,1555,3301671,2025_11_03
+budapest-2025,3,2,1,spirit,faze,spirit,1773,1659,3301671,2025_11_03
+budapest-2025,3,2,1,mouz,b8,mouz,1795,1571,3301671,2025_11_03
+budapest-2025,3,2,1,furia,imperial,furia,1948,1336,3301671,2025_11_03
+budapest-2025,3,2,1,vitality,3dmax,vitality,1908,1677,3301671,2025_11_03
+budapest-2025,3,2,1,falcons,passion ua,falcons,1869,1347,3301671,2025_11_03
+budapest-2025,3,2,1,the mongolz,liquid,the mongolz,1859,1730,3301671,2025_11_03
+budapest-2025,3,2,1,natus vincere,parivision,natus vincere,1821,1420,3301671,2025_11_03
+budapest-2025,3,3,3,mouz,spirit,spirit,1795,1773,3301671,2025_11_03
+budapest-2025,3,3,3,furia,g2,furia,1948,1755,3301671,2025_11_03
+budapest-2025,3,3,1,faze,the mongolz,the mongolz,1659,1859,3301671,2025_11_03
+budapest-2025,3,3,1,b8,vitality,vitality,1571,1908,3301671,2025_11_03
+budapest-2025,3,3,1,imperial,falcons,falcons,1336,1869,3301671,2025_11_03
+budapest-2025,3,3,1,pain,natus vincere,natus vincere,1555,1821,3301671,2025_11_03
+budapest-2025,3,3,3,liquid,passion ua,passion ua,1730,1347,3301671,2025_11_03
+budapest-2025,3,3,3,parivision,3dmax,3dmax,1420,1677,3301671,2025_11_03
+budapest-2025,3,4,3,natus vincere,vitality,vitality,1821,1908,3301671,2025_11_03
+budapest-2025,3,4,3,mouz,falcons,mouz,1795,1869,3301671,2025_11_03
+budapest-2025,3,4,3,g2,the mongolz,the mongolz,1755,1859,3301671,2025_11_03
+budapest-2025,3,4,3,b8,pain,b8,1571,1555,3301671,2025_11_03
+budapest-2025,3,4,3,imperial,passion ua,passion ua,1336,1347,3301671,2025_11_03
+budapest-2025,3,4,3,faze,3dmax,faze,1659,1677,3301671,2025_11_03
+budapest-2025,3,5,3,b8,natus vincere,natus vincere,1571,1821,3301671,2025_11_03
+budapest-2025,3,5,3,faze,passion ua,faze,1659,1347,3301671,2025_11_03
+budapest-2025,3,5,3,g2,falcons,falcons,1755,1869,3301671,2025_11_03
+cologne-2026,1,1,1,m80,lynn vision,m80,1417,1249,3413160,2026_05_04
+cologne-2026,1,1,1,sinners,flyquest,flyquest,1379,1164,3413160,2026_05_04
+cologne-2026,1,1,1,b8,tyloo,b8,1547,1348,3413160,2026_05_04
+cologne-2026,1,1,1,mibr,thunder downunder,thunder downunder,1402,1224,3413160,2026_05_04
+cologne-2026,1,1,1,gamerlegion,nrg,gamerlegion,1566,1375,3413160,2026_05_04
+cologne-2026,1,1,1,heroic,sharks,sharks,1482,1334,3413160,2026_05_04
+cologne-2026,1,1,1,betboom,gaimin gladiators,betboom,1471,1319,3413160,2026_05_04
+cologne-2026,1,1,1,big,liquid,liquid,1445,1267,3413160,2026_05_04
+cologne-2026,1,2,1,b8,thunder downunder,b8,1547,1224,3413160,2026_05_04
+cologne-2026,1,2,1,gamerlegion,flyquest,gamerlegion,1566,1164,3413160,2026_05_04
+cologne-2026,1,2,1,m80,sharks,m80,1417,1334,3413160,2026_05_04
+cologne-2026,1,2,1,betboom,liquid,betboom,1471,1267,3413160,2026_05_04
+cologne-2026,1,2,1,heroic,lynn vision,lynn vision,1482,1249,3413160,2026_05_04
+cologne-2026,1,2,1,mibr,tyloo,mibr,1402,1348,3413160,2026_05_04
+cologne-2026,1,2,1,sinners,nrg,nrg,1379,1375,3413160,2026_05_04
+cologne-2026,1,2,1,big,gaimin gladiators,big,1445,1319,3413160,2026_05_04
+cologne-2026,1,3,3,gamerlegion,betboom,betboom,1566,1471,3413160,2026_05_04
+cologne-2026,1,3,3,m80,b8,b8,1417,1547,3413160,2026_05_04
+cologne-2026,1,3,1,nrg,flyquest,nrg,1375,1164,3413160,2026_05_04
+cologne-2026,1,3,1,sharks,lynn vision,lynn vision,1334,1249,3413160,2026_05_04
+cologne-2026,1,3,1,liquid,mibr,mibr,1267,1402,3413160,2026_05_04
+cologne-2026,1,3,1,thunder downunder,big,big,1224,1445,3413160,2026_05_04
+cologne-2026,1,3,3,tyloo,sinners,tyloo,1348,1379,3413160,2026_05_04
+cologne-2026,1,3,3,gaimin gladiators,heroic,heroic,1319,1482,3413160,2026_05_04
+cologne-2026,1,4,3,gamerlegion,big,gamerlegion,1566,1445,3413160,2026_05_04
+cologne-2026,1,4,3,lynn vision,mibr,mibr,1249,1402,3413160,2026_05_04
+cologne-2026,1,4,3,m80,nrg,m80,1417,1375,3413160,2026_05_04
+cologne-2026,1,4,3,thunder downunder,flyquest,flyquest,1224,1164,3413160,2026_05_04
+cologne-2026,1,4,3,tyloo,sharks,tyloo,1348,1334,3413160,2026_05_04
+cologne-2026,1,4,3,liquid,heroic,liquid,1267,1482,3413160,2026_05_04
+cologne-2026,1,5,3,tyloo,lynn vision,tyloo,1348,1249,3413160,2026_05_04
+cologne-2026,1,5,3,liquid,flyquest,flyquest,1267,1164,3413160,2026_05_04
+cologne-2026,1,5,3,nrg,big,big,1375,1445,3413160,2026_05_04
+cologne-2026,2,1,1,astralis,gamerlegion,astralis,1800,1566,3413161,2026_05_04
+cologne-2026,2,1,1,9z,flyquest,9z,1508,1164,3413161,2026_05_04
+cologne-2026,2,1,1,fut,b8,fut,1808,1547,3413161,2026_05_04
+cologne-2026,2,1,1,pain,tyloo,tyloo,1532,1348,3413161,2026_05_04
+cologne-2026,2,1,1,g2,m80,g2,1673,1417,3413161,2026_05_04
+cologne-2026,2,1,1,monte,big,monte,1529,1445,3413161,2026_05_04
+cologne-2026,2,1,1,spirit,betboom,spirit,1807,1471,3413161,2026_05_04
+cologne-2026,2,1,1,legacy,mibr,mibr,1562,1402,3413161,2026_05_04
+cologne-2026,2,2,1,fut,tyloo,fut,1808,1348,3413161,2026_05_04
+cologne-2026,2,2,1,astralis,9z,9z,1800,1508,3413161,2026_05_04
+cologne-2026,2,2,1,g2,monte,g2,1673,1529,3413161,2026_05_04
+cologne-2026,2,2,1,spirit,mibr,spirit,1807,1402,3413161,2026_05_04
+cologne-2026,2,2,1,pain,big,big,1532,1445,3413161,2026_05_04
+cologne-2026,2,2,1,legacy,flyquest,legacy,1562,1164,3413161,2026_05_04
+cologne-2026,2,2,1,betboom,gamerlegion,betboom,1471,1566,3413161,2026_05_04
+cologne-2026,2,2,1,b8,m80,m80,1547,1417,3413161,2026_05_04
+cologne-2026,2,3,3,spirit,9z,spirit,1807,1508,3413161,2026_05_04
+cologne-2026,2,3,3,g2,fut,fut,1673,1808,3413161,2026_05_04
+cologne-2026,2,3,1,monte,legacy,monte,1529,1562,3413161,2026_05_04
+cologne-2026,2,3,1,astralis,tyloo,tyloo,1800,1348,3413161,2026_05_04
+cologne-2026,2,3,1,mibr,big,big,1402,1445,3413161,2026_05_04
+cologne-2026,2,3,1,betboom,m80,betboom,1471,1417,3413161,2026_05_04
+cologne-2026,2,3,3,b8,gamerlegion,b8,1547,1566,3413161,2026_05_04
+cologne-2026,2,3,3,flyquest,pain,pain,1164,1532,3413161,2026_05_04
+cologne-2026,2,4,3,monte,betboom,betboom,1529,1471,3413161,2026_05_04
+cologne-2026,2,4,3,tyloo,9z,9z,1348,1508,3413161,2026_05_04
+cologne-2026,2,4,3,g2,big,g2,1673,1445,3413161,2026_05_04
+cologne-2026,2,4,3,mibr,b8,b8,1402,1547,3413161,2026_05_04
+cologne-2026,2,4,3,astralis,pain,pain,1800,1532,3413161,2026_05_04
+cologne-2026,2,4,3,m80,legacy,legacy,1417,1562,3413161,2026_05_04
+cologne-2026,2,5,3,monte,pain,monte,1529,1532,3413161,2026_05_04
+cologne-2026,2,5,3,tyloo,legacy,legacy,1348,1562,3413161,2026_05_04
+cologne-2026,2,5,3,big,b8,b8,1445,1547,3413161,2026_05_04
+cologne-2026,3,1,3,the mongolz,betboom,betboom,1791,1471,3413157,2026_05_04
+cologne-2026,3,1,3,parivision,9z,9z,1747,1508,3413157,2026_05_04
+cologne-2026,3,1,3,vitality,fut,vitality,2081,1808,3413157,2026_05_04
+cologne-2026,3,1,3,mouz,legacy,mouz,1730,1562,3413157,2026_05_04
+cologne-2026,3,1,3,falcons,g2,falcons,1823,1673,3413157,2026_05_04
+cologne-2026,3,1,3,furia,b8,furia,1730,1547,3413157,2026_05_04
+cologne-2026,3,1,3,natus vincere,spirit,spirit,1885,1807,3413157,2026_05_04
+cologne-2026,3,1,3,aurora,monte,aurora,1742,1529,3413157,2026_05_04
+cologne-2026,3,2,3,furia,mouz,furia,1730,1730,3413157,2026_05_04
+cologne-2026,3,2,3,falcons,betboom,betboom,1823,1471,3413157,2026_05_04
+cologne-2026,3,2,3,vitality,9z,9z,2081,1508,3413157,2026_05_04
+cologne-2026,3,2,3,aurora,spirit,spirit,1742,1807,3413157,2026_05_04
+cologne-2026,3,2,3,the mongolz,b8,the mongolz,1791,1547,3413157,2026_05_04
+cologne-2026,3,2,3,parivision,monte,monte,1747,1529,3413157,2026_05_04
+cologne-2026,3,2,3,fut,g2,g2,1808,1673,3413157,2026_05_04
+cologne-2026,3,2,3,natus vincere,legacy,natus vincere,1885,1562,3413157,2026_05_04
+cologne-2026,3,3,3,spirit,9z,spirit,1807,1508,3413157,2026_05_04
+cologne-2026,3,3,3,betboom,furia,furia,1471,1730,3413157,2026_05_04
+cologne-2026,3,3,3,natus vincere,the mongolz,natus vincere,1885,1791,3413157,2026_05_04
+cologne-2026,3,3,3,falcons,monte,falcons,1823,1529,3413157,2026_05_04
+cologne-2026,3,3,3,aurora,g2,aurora,1742,1673,3413157,2026_05_04
+cologne-2026,3,3,3,vitality,mouz,vitality,2081,1730,3413157,2026_05_04
+cologne-2026,3,3,3,b8,fut,fut,1547,1808,3413157,2026_05_04
+cologne-2026,3,3,3,parivision,legacy,legacy,1747,1562,3413157,2026_05_04
+cologne-2026,3,4,3,betboom,vitality,vitality,1471,2081,3413157,2026_05_04
+cologne-2026,3,4,3,aurora,9z,aurora,1742,1508,3413157,2026_05_04
+cologne-2026,3,4,3,natus vincere,falcons,falcons,1885,1823,3413157,2026_05_04
+cologne-2026,3,4,3,mouz,fut,fut,1730,1808,3413157,2026_05_04
+cologne-2026,3,4,3,the mongolz,monte,the mongolz,1791,1529,3413157,2026_05_04
+cologne-2026,3,4,3,g2,legacy,g2,1673,1562,3413157,2026_05_04
+cologne-2026,3,5,3,9z,the mongolz,9z,1508,1791,3413157,2026_05_04
+cologne-2026,3,5,3,betboom,fut,betboom,1471,1808,3413157,2026_05_04
+cologne-2026,3,5,3,natus vincere,g2,g2,1885,1673,3413157,2026_05_04

@@ -6,10 +6,13 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"reflect"
 	"strings"
 	"testing"
 	"testing/synctest"
 	"time"
+
+	"cs2-major-mcp/internal/major"
 )
 
 type fixtureTransport func(*http.Request) (*http.Response, error)
@@ -133,11 +136,29 @@ func TestAnalyzeSwiss(t *testing.T) {
 					analysis.Status.Round == nil || *analysis.Status.Round != 1 || len(analysis.Status.Matches) != 7 {
 					t.Fatalf("unexpected analysis: %+v (%v)", analysis, err)
 				}
-				if (analysis.RatingsURL != "") != (tc.stage > 1) || (analysis.Status.Matches[0].BestOf == 3) != (tc.stage == 3) {
+				if (analysis.RatingsURL != "") != (tc.stage > 1) ||
+					(analysis.VRSScale != nil) != (tc.stage > 1) ||
+					(analysis.VRSScale != nil && *analysis.VRSScale != 0.26) ||
+					(analysis.Status.Matches[0].BestOf == 3) != (tc.stage == 3) {
 					t.Fatalf("incorrect model for Stage %d: %s, %v", tc.stage, analysis.Model, analysis.Status.Matches)
 				}
 				if len(analysis.Simulation.Teams) != 16 || len(analysis.Simulation.SuggestedCard.Advance) != 6 {
 					t.Fatalf("incomplete simulation: %+v", analysis.Simulation)
+				}
+				if tc.stage > 1 {
+					stage, _, err := parseStage(tc.stage, page)
+					if err != nil {
+						t.Fatal(err)
+					}
+					scale := 0.26
+					stage.VRSScale = &scale
+					want, err := major.Simulate(stage, major.DefaultTrials, 0, nil)
+					if err != nil {
+						t.Fatal(err)
+					}
+					if !reflect.DeepEqual(analysis.Simulation, want) {
+						t.Fatal("analysis did not simulate with the calibrated VRS scale")
+					}
 				}
 				again, err := client.Analyze(t.Context(), Event, tc.stage)
 				if err != nil || again.Source != analysis.Source || queries != 1 || parses != 1 {

@@ -42,7 +42,7 @@ The tool checks for a new stage revision at most once every 30 seconds.
 It reports an error if seed data is missing or published matches conflict with
 the Swiss rules.
 
-Stage 1 uses equal map odds. Stages 2 and 3 use map odds estimated from
+Stage 1 uses equal map odds. Stages 2 and 3 use historically calibrated map odds (VRS gap scale 0.26) from
 [Valve's pre-event VRS points](https://github.com/ValveSoftware/counter-strike_regional_standings/blob/f8c55f250fdef796d708aa32814587932154fa04/invitation/2026/standings_global_2026_11_02.md).
 All Stage 3 series use best-of-three. The forecast starts each unfinished series
 at its initial odds. The schedule and results data comes from [Liquipedia](https://liquipedia.net/counterstrike/PGL/2026/Singapore).
@@ -85,3 +85,6 @@ Run `go test ./...` from the project directory.
 The engine uses the [Valve Swiss rules pinned at 745a407](https://github.com/ValveSoftware/counter-strike_rules_and_regs/blob/745a40758ed7877483d5544605cda6c6e1a1cd65/major-supplemental-rulebook.md#swiss-bracket).
 It checks [Singapore Stage 1 results through Round 3 and PGL's published Round 4 bracket](https://esports.gg/news/counter-strike-2/cs2-pgl-singapore-major-2026-stage-1-overview-results/).
 The Austin fixture uses [BLAST's Stage 1 match results](https://blast.tv/cs/tournaments/austin-major-2025-finals/match) and the [May 5 Valve standings](https://github.com/ValveSoftware/counter-strike_regional_standings/blob/main/live/2025/standings_global_2025_05_05.md).
+
+See [Historical VRS calibration](calibration/README.md) to reproduce the
+dataset and held-out results.

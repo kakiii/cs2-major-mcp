@@ -14,10 +14,11 @@ const (
 )
 
 type Stage struct {
-	Teams   []string            `json:"teams"`
-	Rounds  [][]Result          `json:"rounds,omitempty"`
-	AllBO3  bool                `json:"all_bo3,omitempty"`
-	Ratings map[string]*float64 `json:"ratings,omitempty"`
+	Teams    []string            `json:"teams"`
+	Rounds   [][]Result          `json:"rounds,omitempty"`
+	AllBO3   bool                `json:"all_bo3,omitempty"`
+	Ratings  map[string]*float64 `json:"ratings,omitempty"`
+	VRSScale *float64            `json:"vrs_scale,omitempty"`
 }
 
 type Result struct {
@@ -57,6 +58,7 @@ type match struct {
 type swiss struct {
 	teams     [teamCount]string
 	ratings   [teamCount]float64
+	vrsScale  float64
 	records   [teamCount]record
 	opponents [teamCount][teamCount]uint8
 	allBO3    bool
@@ -82,7 +84,13 @@ func StageStatus(stage Stage) (Status, error) {
 }
 
 func replay(stage Stage) (swiss, error) {
-	s := swiss{allBO3: stage.AllBO3, round: 1}
+	s := swiss{allBO3: stage.AllBO3, round: 1, vrsScale: 1}
+	if stage.VRSScale != nil {
+		s.vrsScale = *stage.VRSScale
+		if math.IsNaN(s.vrsScale) || s.vrsScale < 0 || s.vrsScale > 3 {
+			return s, fmt.Errorf("vrs_scale must be between 0 and 3")
+		}
+	}
 	if len(stage.Teams) != teamCount || len(stage.Rounds) > 5 {
 		return s, fmt.Errorf("provide exactly 16 teams and at most five rounds")
 	}
