@@ -109,6 +109,9 @@ func ScoreCard(stage Stage, card Card) (Score, error) {
 }
 
 func seriesWinProbability(gap float64, bestOf int, scale float64) float64 {
+	if scale == 0 {
+		return 0.5
+	}
 	p := (1 + math.Tanh(math.Ln10*(gap*scale/800))) / 2
 	if bestOf == 3 {
 		return p * p * (3 - 2*p)
