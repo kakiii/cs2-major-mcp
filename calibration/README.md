@@ -14,7 +14,7 @@ from the repository root:
 cd calibration
 uv sync --locked
 uv run --no-sync python backtest.py
-uv run --no-sync python -m unittest discover
+uv run --no-sync pytest
 ```
 
 The backtest and CI tests read the committed `swiss.csv` without fetching match
@@ -70,3 +70,36 @@ evaluation is at the series level. It does not establish that the exact
 3–0 or Pick'em card probabilities are calibrated, or that the coefficient
 will generalize to all other events and formats. Card optimization and
 playoff prediction are outside this calibration change.
+
+## Compare the two ML models
+
+Run the benchmark from `calibration` with the locked Python 3.15 environment.
+
+```sh
+uv run --locked python benchmark_ml.py
+```
+
+The benchmark compares the shared VRS calibration, regularized logistic
+regression, and shallow gradient-boosted trees. It uses the data from [PR #4 at
+`c44beda`](https://github.com/kakiii/cs2-major-mcp/commit/c44beda545472c8f1e1d6d007fc79054d0d4d349).
+The two ML models use the absolute VRS gap, series format, stage, and round.
+They estimate the higher-rated team's chance of winning. Teams with equal
+ratings get equal odds. The model settings are fixed across all folds,
+including the first forward-only fold, which trains on Shanghai alone.
+
+The JSON report lists the baseline revision, dataset SHA-256, model settings,
+and the training and test Majors for each fold. It includes sample counts,
+log loss, Brier score, and differences from VRS by Major and series format.
+Lower scores and negative differences are better.
+
+| Model | Leave-one-Major-out log loss (363) | Brier | Forward-only log loss (297) | Brier |
+|---|---:|---:|---:|---:|
+| Calibrated VRS | 0.6632 | 0.2330 | **0.6821** | **0.2400** |
+| Logistic regression | 0.6857 | 0.2420 | 0.7705 | 0.2652 |
+| Shallow boosted trees | **0.6584** | **0.2322** | 0.7291 | 0.2590 |
+
+Keep the calibrated VRS model. The tree model lowered leave-one-Major-out log
+loss by 0.0048. In forward-only testing, it increased log loss by 0.0470. The
+largest gap came from Austin, the first forward-only test. The tree model had
+lower log loss than VRS at Cologne. These results cover two fixed model
+configurations on four historical Majors and measure series probabilities.
