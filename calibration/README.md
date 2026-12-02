@@ -135,3 +135,43 @@ tuned tree lowered leave-one-Major-out log loss by 0.0056, with a larger
 improvement in BO3 series. The chronological comparison is the closer match
 to predicting a future Major. The results are exploratory because the
 benchmark reuses the same four historical Majors.
+
+## Compare calibrated SVMs
+
+```sh
+uv run --locked python benchmark_svm.py
+```
+
+Use the four features, pinned dataset, and calibrated VRS baseline from
+the other benchmarks. The SVM fits its feature scaler with the training data
+and learns a sigmoid probability mapping on a later Major. A zero VRS
+gap gives 50% in every model. VRS fits on all available earlier Majors.
+
+| Test Major | SVM fit | SVM calibration | SVM settings |
+|---|---|---|---|
+| Austin | — | — | VRS reference only |
+| Budapest | Shanghai | Austin | Fixed `C=1`, RBF `gamma=scale` |
+| Cologne, strict | Shanghai | Austin | Selected on Budapest |
+| Cologne, refit | Shanghai and Austin | Budapest | Same settings as strict |
+
+For the Cologne test, select the candidate with the lowest Budapest log loss
+for each kernel. Try `C` values 1, 0.1, and 10. For RBF, also try
+`gamma` values `scale`, 0.1, and 1. In a tie, take the first candidate in
+grid order. The selected linear `C` was 10. RBF kept both defaults. The
+strict and refit runs differ in both fit and calibration data. The Budapest
+scores in the pooled report use the fixed settings. The Austin fold has
+only one earlier Major and stays outside the SVM comparison.
+
+| Model | Budapest log loss / Brier (99) | Cologne log loss / Brier (99) | Pooled log loss / Brier (198) |
+|---|---:|---:|---:|
+| Calibrated VRS | **0.6478 / 0.2280** | 0.6580 / 0.2324 | 0.6529 / 0.2302 |
+| Linear SVM, strict | 0.6597 / 0.2334 | 0.6650 / 0.2360 | 0.6624 / 0.2347 |
+| Linear SVM, refit | 0.6597 / 0.2334 | 0.6562 / 0.2318 | 0.6580 / 0.2326 |
+| RBF SVM, strict | 0.6504 / 0.2289 | 0.6625 / 0.2349 | 0.6564 / 0.2319 |
+| RBF SVM, refit | 0.6504 / 0.2289 | **0.6527 / 0.2301** | **0.6515 / 0.2295** |
+
+Refitting improved both SVMs at Cologne. Both beat VRS on BO3 log loss and
+trailed it on BO1 log loss there. The refitted RBF SVM lowered pooled log loss
+by 0.0014 and Brier score by 0.0007. Keep calibrated VRS as the default. The gain
+came from one test Major that the project has used in earlier experiments.
+The command reports scores and deltas for BO1 and BO3 as well as the pooled scores.
