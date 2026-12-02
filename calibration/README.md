@@ -1,0 +1,63 @@
+# Historical VRS calibration
+
+The Swiss dataset contains 363 completed series across 11 stages: Shanghai
+2024 (66), Austin 2025 (99), Budapest 2025 (99), and Cologne 2026 (99). There
+are 200 BO1 and 163 BO3 series. Singapore matches are not used in fitting or
+evaluation.
+
+## Reproduce
+
+From the repository root, with Python 3.10+ and no third-party packages:
+
+```sh
+python3 calibration/backtest.py
+python3 -m unittest discover -s calibration
+# Optional: regenerate the CSV from pinned revisions (requires network).
+python3 calibration/build_dataset.py --cache /tmp/cs2-major-calibration-sources
+```
+
+The dataset contains match facts rather than copies of source articles.
+The [Liquipedia revision IDs](https://liquipedia.net/counterstrike/Special:PermanentLink/3151532)
+and dates of the [Valve global monthly VRS snapshots](https://github.com/ValveSoftware/counter-strike_regional_standings/tree/f8c55f250fdef796d708aa32814587932154fa04/invitation)
+are in each CSV row and pinned in the builder. Rankings come from the month
+before the event starts, not from later stages. The parser sums regulation and
+overtime scores, checks complete Swiss brackets, and the tests independently
+cross-check the Austin Stage 1 results against the project's existing replay.
+Teams are joined by normalized organization name, using the highest-ranked
+row if a name is repeated in a snapshot. This does not resolve roster changes
+between the snapshot and the Major.
+
+## What was fitted
+
+The existing engine treats a VRS difference as an Elo-style map log-odds
+gap, then converts it to a BO3 series probability using
+`p*p*(3-2*p)`. Calibration multiplies the gap by one fitted coefficient
+before applying the existing transform. Compare a global coefficient, a
+separate coefficient per match format, the existing coefficient of 1, and
+constant 50%. The regression minimizes series log loss, not match accuracy
+or Pick'em success. Each fold fits only on its training events.
+
+| Model | Leave-one-Major-out log loss | Brier | Forward-only log loss | Brier |
+|---|---:|---:|---:|---:|
+| Existing (1.00) | 0.848 | 0.264 | 0.877 | 0.270 |
+| 50% | 0.693 | 0.250 | 0.693 | 0.250 |
+| Shared slope | **0.663** | **0.233** | **0.682** | **0.240** |
+| Split BO1/BO3 slopes | 0.665 | 0.234 | 0.688 | 0.241 |
+
+Lower is better. The leave-one-out comparison includes all 363 matches;
+forward-only predicts the 297 matches after the first event using only
+earlier events. The shared model beats the old model in all four held-out
+Majors. On Cologne Stage 3 (33 BO3s, the only all-BO3 stage in this dataset),
+the held-out log loss is 0.682 versus 1.017 for the old model and 0.693 for 50%.
+The final shared coefficient fitted on all four historical events is 0.26.
+The live Singapore analysis uses it for stages 2 and 3 and reports the value.
+Stage 1 stays at equal odds. Local JSON inputs retain the original behavior
+unless they explicitly provide `vrs_scale`.
+
+Vitality's finishes in chronological order were 3–0, 3–1, 3–1, and 3–1.
+Four comparable stages are not enough to fit a team-specific correction.
+The sample is small, some snapshots represent different rosters, and the
+evaluation is at the series level. It does not establish that the exact
+3–0 or Pick'em card probabilities are calibrated, or that the coefficient
+will generalize to all other events and formats. Card optimization and
+playoff prediction are outside this calibration change.

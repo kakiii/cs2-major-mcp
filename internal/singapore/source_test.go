@@ -133,7 +133,10 @@ func TestAnalyzeSwiss(t *testing.T) {
 					analysis.Status.Round == nil || *analysis.Status.Round != 1 || len(analysis.Status.Matches) != 7 {
 					t.Fatalf("unexpected analysis: %+v (%v)", analysis, err)
 				}
-				if (analysis.RatingsURL != "") != (tc.stage > 1) || (analysis.Status.Matches[0].BestOf == 3) != (tc.stage == 3) {
+				if (analysis.RatingsURL != "") != (tc.stage > 1) ||
+					(analysis.VRSScale != nil) != (tc.stage > 1) ||
+					(analysis.VRSScale != nil && *analysis.VRSScale != calibratedVRSScale) ||
+					(analysis.Status.Matches[0].BestOf == 3) != (tc.stage == 3) {
 					t.Fatalf("incorrect model for Stage %d: %s, %v", tc.stage, analysis.Model, analysis.Status.Matches)
 				}
 				if len(analysis.Simulation.Teams) != 16 || len(analysis.Simulation.SuggestedCard.Advance) != 6 {
