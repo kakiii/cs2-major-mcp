@@ -175,3 +175,53 @@ trailed it on BO1 log loss there. The refitted RBF SVM lowered pooled log loss
 by 0.0014 and Brier score by 0.0007. Keep calibrated VRS as the default. The gain
 came from one test Major that the project has used in earlier experiments.
 The command reports scores and deltas for BO1 and BO3 as well as the pooled scores.
+
+## Test additional non-Major Swiss history
+
+Run the comparison from `calibration` with the locked environment.
+
+```sh
+uv run --locked python benchmark_coverage.py
+```
+
+The comparison fits the same shared VRS scale twice per fold. One fit uses
+earlier Majors. The second also uses eligible BO3 results from non-Major Swiss
+stages that ended before the test Major started. Both fits score the same 99
+series at each of Austin, Budapest, and Cologne.
+
+To rebuild the included CSV and view the roster and match audit:
+
+```sh
+uv run --locked python build_coverage.py --cache /tmp/cs2-major-coverage-sources
+```
+
+The builder checks the full Swiss record before dropping results. It retains
+documented forfeits for the round checks. Each eligible team needs one matching
+five-player row in the pinned pre-event Valve snapshot. The pinned participant
+lists provide lineup evidence, including paiN's opening stand-in at Astana.
+The known player aliases are `dev1ce`/`device`, `Martinez`/`MartinezSa`, and
+`Techno4K`/`Techno`. The audit lists each verified lineup with its VRS points,
+each excluded series, and the unmatched lineups. The Aurora–Astralis series
+at Masters Bucharest is excluded because ruggah played
+in place of dev1ce. [Event and VRS sources](https://github.com/kakiii/cs2-major-mcp/issues/6) ·
+[Aurora–Astralis lineup](https://www.hltv.org/matches/2387344/aurora-vs-astralis-pgl-masters-bucharest-2025).
+
+| Source Swiss stage | Scheduled | Eligible BO3 | Forfeits | Agreed exclusions | Other roster exclusions | Match substitutions |
+|---|---:|---:|---:|---:|---:|---:|
+| Astana 2025 | 33 | 17 | 0 | 0 | 16 | 0 |
+| Masters Bucharest 2025 | 33 | 22 | 0 | 0 | 10 | 1 |
+| Bucharest 2026 | 33 | 10 | 2 | 7 | 14 | 0 |
+
+| Test Major | Earlier Major series | Added BO3s | VRS log loss / Brier | With extra BO3s |
+|---|---:|---:|---:|---:|
+| Austin | 66 | 17 | 0.7405 / 0.2598 | 0.7045 / 0.2512 |
+| Budapest | 165 | 39 | 0.6478 / 0.2280 | 0.6503 / 0.2291 |
+| Cologne | 264 | 49 | 0.6580 / 0.2324 | 0.6599 / 0.2334 |
+| Pooled (297 test series) | | | 0.6821 / 0.2400 | 0.6716 / 0.2379 |
+
+The pooled log loss fell by 0.0105. All the gain came from Austin. Both scores
+rose at Budapest and Cologne. The new data lowered the fitted scale in every
+fold. The pooled log loss fell by 0.0084 in BO1 (160 test series) and 0.0131
+in BO3 (137 test series). This pilot uses historical Majors from earlier
+experiments. It supports keeping the current production scale and treating the
+Austin gain as a result to verify on a separate event.

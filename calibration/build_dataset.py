@@ -160,7 +160,7 @@ def series_result(match: Template) -> tuple[int, str, str, str]:
     return best_of, a, b, a if map_wins[0] > map_wins[1] else b
 
 
-def parse_matches(wikitext):
+def parse_matches(wikitext, *, result_for=series_result):
     from mwparserfromhell import parse
 
     markup = parse(wikitext)
@@ -193,7 +193,7 @@ def parse_matches(wikitext):
             )
         )
         for match in group_matches:
-            best_of, a, b, winner = series_result(match)
+            best_of, a, b, winner = result_for(match)
             pair = frozenset((a, b))
             if len(pair) != 2 or pair in seen_pairs:
                 raise ValueError(f"Invalid or repeated pairing: {a} vs {b}")
