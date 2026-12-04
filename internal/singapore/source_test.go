@@ -142,8 +142,11 @@ func TestAnalyzeSwiss(t *testing.T) {
 					(analysis.Status.Matches[0].BestOf == 3) != (tc.stage == 3) {
 					t.Fatalf("incorrect model for Stage %d: %s, %v", tc.stage, analysis.Model, analysis.Status.Matches)
 				}
-				if len(analysis.Simulation.Teams) != 16 || len(analysis.Simulation.SuggestedCard.Advance) != 6 {
-					t.Fatalf("incomplete simulation: %+v", analysis.Simulation)
+				if len(analysis.Simulation.Teams) != 16 || len(analysis.Simulation.SuggestedCard.Advance) != 6 ||
+					analysis.Simulation.Trials != DefaultAnalyzeOptimizeTrials ||
+					analysis.Simulation.Optimization == nil ||
+					analysis.Simulation.Optimization.Objective != major.ObjectiveAtLeastFive {
+					t.Fatalf("incomplete default at_least_five simulation: %+v", analysis.Simulation)
 				}
 				if tc.stage > 1 {
 					stage, _, err := parseStage(tc.stage, page)
@@ -152,12 +155,51 @@ func TestAnalyzeSwiss(t *testing.T) {
 					}
 					scale := 0.26
 					stage.VRSScale = &scale
-					want, err := major.Simulate(stage, major.DefaultTrials, 0, nil)
+					want, err := major.SimulateWithOptions(stage, major.SimulateOptions{
+						Trials:    DefaultAnalyzeOptimizeTrials,
+						Seed:      0,
+						Objective: major.ObjectiveAtLeastFive,
+					})
 					if err != nil {
 						t.Fatal(err)
 					}
 					if !reflect.DeepEqual(analysis.Simulation, want) {
-						t.Fatal("analysis did not simulate with the calibrated VRS scale")
+						t.Fatal("analysis did not simulate with the calibrated VRS scale and at_least_five objective")
+					}
+					expectedOnly, err := client.AnalyzeWithOptions(t.Context(), Event, tc.stage, AnalyzeOptions{
+						Objective: major.ObjectiveExpectedScore,
+					})
+					if err != nil {
+						t.Fatal(err)
+					}
+					wantExpected, err := major.Simulate(stage, major.DefaultTrials, 0, nil)
+					if err != nil {
+						t.Fatal(err)
+					}
+					if !reflect.DeepEqual(expectedOnly.Simulation, wantExpected) {
+						t.Fatal("expected_score option did not preserve legacy 1000-trial expected_score behavior")
+					}
+					locked, err := client.AnalyzeWithOptions(t.Context(), Event, tc.stage, AnalyzeOptions{
+						Locks: &major.Locks{ThreeZero: []string{"FUT Esports"}},
+					})
+					if err != nil {
+						t.Fatal(err)
+					}
+					if locked.Simulation.Optimization == nil ||
+						locked.Simulation.Optimization.Locks == nil ||
+						len(locked.Simulation.Optimization.Locks.ThreeZero) != 1 ||
+						locked.Simulation.Optimization.Locks.ThreeZero[0] != "FUT Esports" {
+						t.Fatalf("expected FUT Esports lock to be applied: %+v", locked.Simulation.Optimization)
+					}
+					if _, err := client.AnalyzeWithOptions(t.Context(), Event, tc.stage, AnalyzeOptions{
+						Locks: &major.Locks{ThreeZero: []string{"FlyQuest"}},
+					}); err == nil || !strings.Contains(err.Error(), "cannot finish 3-0") {
+						t.Fatalf("expected impossible FlyQuest 3-0 lock error, got %v", err)
+					}
+					if _, err := client.AnalyzeWithOptions(t.Context(), Event, tc.stage, AnalyzeOptions{
+						Objective: "bogus",
+					}); err == nil || !strings.Contains(err.Error(), "objective must be") {
+						t.Fatalf("expected invalid objective error, got %v", err)
 					}
 				}
 				again, err := client.Analyze(t.Context(), Event, tc.stage)
