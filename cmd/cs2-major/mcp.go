@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"encoding/json"
+	"fmt"
 
 	"cs2-major-mcp/internal/major"
 	"cs2-major-mcp/internal/singapore"
@@ -20,15 +21,21 @@ type scoreInput struct {
 }
 
 type simulateInput struct {
-	Stage  major.Stage `json:"stage"`
-	Card   *major.Card `json:"card,omitempty"`
-	Trials int64       `json:"trials,omitempty"`
-	Seed   int64       `json:"seed,omitempty"`
+	Stage         major.Stage  `json:"stage"`
+	Card          *major.Card  `json:"card,omitempty"`
+	Trials        int64        `json:"trials,omitempty"`
+	Seed          int64        `json:"seed,omitempty"`
+	Objective     string       `json:"objective,omitempty" jsonschema:"Optimization objective: expected_score (default) or at_least_five. Use 5000-10000+ trials with at_least_five to reduce selection bias."`
+	EvalSeed      *int64       `json:"eval_seed,omitempty" jsonschema:"Independent evaluation seed for at_least_five. Defaults to a deterministic non-overlapping seed derived from seed."`
+	MaxCandidates *int         `json:"max_candidates,omitempty" jsonschema:"Candidate evaluation limit for at_least_five (1 to 50000, default 5000)."`
+	Locks         *major.Locks `json:"locks,omitempty" jsonschema:"Optional locked picks constraining three_zero, advance, or zero_three slots."`
 }
 
 type analyzeInput struct {
-	Major string `json:"major" jsonschema:"Must be 2026singaporemajor."`
-	Stage int    `json:"stage" jsonschema:"Swiss stage number, from 1 to 3."`
+	Major     string       `json:"major" jsonschema:"Must be 2026singaporemajor."`
+	Stage     int          `json:"stage" jsonschema:"Swiss stage number, from 1 to 3."`
+	Objective string       `json:"objective,omitempty" jsonschema:"Optimization objective: at_least_five (default, 10000 trials) or expected_score (1000 trials)."`
+	Locks     *major.Locks `json:"locks,omitempty" jsonschema:"Optional locked picks constraining three_zero, advance, or zero_three slots."`
 }
 
 func serveMCP(ctx context.Context) error {
@@ -48,9 +55,24 @@ func serveMCP(ctx context.Context) error {
 		return err
 	}
 	if err := addTool(server, &mcp.Tool{
-		Name: "simulate_pickem", Description: "Estimate stage outcomes and optional card-score probabilities.",
+		Name:        "simulate_pickem",
+		Description: "Estimate stage outcomes, optional card-score probabilities, and optional at_least_five card optimization with locks.",
 	}, simulateInput{Trials: major.DefaultTrials}, func(_ context.Context, input simulateInput) (major.Simulation, error) {
-		return major.Simulate(input.Stage, input.Trials, input.Seed, input.Card)
+		opts := major.SimulateOptions{
+			Trials:    input.Trials,
+			Seed:      input.Seed,
+			EvalSeed:  input.EvalSeed,
+			Card:      input.Card,
+			Objective: input.Objective,
+			Locks:     input.Locks,
+		}
+		if input.MaxCandidates != nil {
+			if *input.MaxCandidates < 1 || *input.MaxCandidates > major.MaxCandidatesLimit {
+				return major.Simulation{}, fmt.Errorf("max_candidates must be between 1 and %d", major.MaxCandidatesLimit)
+			}
+			opts.MaxCandidates = *input.MaxCandidates
+		}
+		return major.SimulateWithOptions(input.Stage, opts)
 	}); err != nil {
 		return err
 	}
@@ -58,9 +80,12 @@ func serveMCP(ctx context.Context) error {
 	if err := addTool(server, &mcp.Tool{
 		Name: "analyze_swiss",
 		Description: "Fetch a 2026 Singapore Major Swiss stage. Use finished series to show standings, Buchholz, " +
-			"remaining pairings, estimated outcomes and a suggested Pick'em card.",
+			"remaining pairings, estimated outcomes and a suggested Pick'em card (defaults to at_least_five on 10,000 trials; supports optional locks and expected_score).",
 	}, analyzeInput{}, func(ctx context.Context, input analyzeInput) (singapore.Analysis, error) {
-		return source.Analyze(ctx, input.Major, input.Stage)
+		return source.AnalyzeWithOptions(ctx, input.Major, input.Stage, singapore.AnalyzeOptions{
+			Objective: input.Objective,
+			Locks:     input.Locks,
+		})
 	}); err != nil {
 		return err
 	}
@@ -71,6 +96,10 @@ func addTool[In, Out any](server *mcp.Server, tool *mcp.Tool, defaults In, run f
 	inputSchema, err := jsonschema.For[In](nil)
 	if err != nil {
 		return err
+	}
+	disallowNull(inputSchema)
+	if obj, ok := inputSchema.Properties["objective"]; ok {
+		obj.Enum = []any{major.ObjectiveExpectedScore, major.ObjectiveAtLeastFive}
 	}
 	resolved, err := inputSchema.Resolve(nil)
 	if err != nil {
