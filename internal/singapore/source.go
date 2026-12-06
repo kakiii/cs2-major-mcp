@@ -15,11 +15,18 @@ import (
 
 const (
 	Event = "2026singaporemajor"
+	// DefaultAnalyzeOptimizeTrials reduces Monte Carlo selection bias when optimizing P(score >= 5).
+	DefaultAnalyzeOptimizeTrials int64 = 10_000
 	// See calibration/README.md for the held-out comparison and fit.
 	calibratedVRSScale = 0.26
 	wiki               = "https://liquipedia.net/counterstrike/"
 	vrsSnapshot        = "https://github.com/ValveSoftware/counter-strike_regional_standings/blob/f8c55f250fdef796d708aa32814587932154fa04/invitation/2026/standings_global_2026_11_02.md"
 )
+
+type AnalyzeOptions struct {
+	Objective string
+	Locks     *major.Locks
+}
 
 type Client struct {
 	http        *http.Client
@@ -73,8 +80,19 @@ func NewClient() *Client {
 }
 
 func (c *Client) Analyze(ctx context.Context, event string, stage int) (Analysis, error) {
+	return c.AnalyzeWithOptions(ctx, event, stage, AnalyzeOptions{})
+}
+
+func (c *Client) AnalyzeWithOptions(ctx context.Context, event string, stage int, opts AnalyzeOptions) (Analysis, error) {
 	if event != Event || stage < 1 || stage > 3 {
 		return Analysis{}, fmt.Errorf("select major %q and stage 1, 2 or 3", Event)
+	}
+	objective := opts.Objective
+	if objective == "" {
+		objective = major.ObjectiveAtLeastFive
+	}
+	if objective != major.ObjectiveAtLeastFive && objective != major.ObjectiveExpectedScore {
+		return Analysis{}, fmt.Errorf("objective must be %q or %q", major.ObjectiveExpectedScore, major.ObjectiveAtLeastFive)
 	}
 	page, err := c.load(ctx, stage)
 	if err != nil {
@@ -106,7 +124,16 @@ func (c *Client) Analyze(ctx context.Context, event string, stage int) (Analysis
 		scale := calibratedVRSScale
 		input.VRSScale = &scale
 	}
-	simulation, err := major.Simulate(input, major.DefaultTrials, 0, nil)
+	trials := DefaultAnalyzeOptimizeTrials
+	if objective == major.ObjectiveExpectedScore {
+		trials = major.DefaultTrials
+	}
+	simulation, err := major.SimulateWithOptions(input, major.SimulateOptions{
+		Trials:    trials,
+		Seed:      0,
+		Objective: objective,
+		Locks:     opts.Locks,
+	})
 	if err != nil {
 		return Analysis{}, err
 	}

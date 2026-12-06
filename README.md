@@ -13,6 +13,7 @@ go build -o build/cs2-major ./cmd/cs2-major
 build/cs2-major status examples/singapore-2026-stage-1.json
 build/cs2-major score examples/singapore-2026-stage-1.json examples/pickem-card.json
 build/cs2-major simulate examples/singapore-2026-stage-1.json --card examples/pickem-card.json --trials 1000 --seed 42
+build/cs2-major simulate examples/singapore-2026-stage-1.json --objective at_least_five --trials 10000 --seed 42
 ```
 
 For an MCP client that accepts a command and arguments, use the absolute path to
@@ -30,6 +31,8 @@ the executable:
 ```
 
 For Singapore, call `analyze_swiss` with these arguments. Set `stage` to 1, 2 or 3.
+You can also set `objective` (`"at_least_five"` by default on 10,000 trials, or
+`"expected_score"` on 1,000 trials) and optional `locks`.
 
 ```json
 {"major": "2026singaporemajor", "stage": 1}
@@ -37,7 +40,9 @@ For Singapore, call `analyze_swiss` with these arguments. Set `stage` to 1, 2 or
 
 The tool gets the seeds and finished series from Liquipedia. It returns the
 standings with Buchholz, the remaining matches, per-team outcome estimates and
-a suggested Pick'em card. It includes the source page, revision and fetch time.
+a suggested Pick'em card. With `"at_least_five"`, it also reports both the
+expected-score card and the five-correct card scored on an independent evaluation
+seed. It includes the source page, revision and fetch time.
 The tool checks for a new stage revision at most once every 30 seconds.
 It reports an error if seed data is missing or published matches conflict with
 the Swiss rules.
@@ -48,7 +53,8 @@ All Stage 3 series use best-of-three. The forecast starts each unfinished series
 at its initial odds. The schedule and results data comes from [Liquipedia](https://liquipedia.net/counterstrike/PGL/2026/Singapore).
 
 For local data, call `stage_status(stage)`, `score_pickem(stage, card)` or
-`simulate_pickem(stage, card?, trials?, seed?)`. Pass the stage and card as JSON objects.
+`simulate_pickem(stage, card?, trials?, seed?, objective?, eval_seed?, max_candidates?, locks?)`.
+Pass the stage, card and locks as JSON objects.
 
 ## Inputs and outputs
 
@@ -67,9 +73,24 @@ For local data, call `stage_status(stage)`, `score_pickem(stage, card)` or
   input and seed. For clients that parse JSON numbers as JavaScript numbers,
   keep the seed within ±9,007,199,254,740,991.
 - Supply a numeric rating for every team to use rating-based map odds. If there
-  are no ratings, the map odds are equal. A suggested card maximizes the expected
-  number of correct picks. The probability of getting at least five applies to
-  the card supplied to the simulator.
+  are no ratings, the map odds are equal.
+- In `simulate` and `simulate_pickem`, `suggested_card` defaults to
+  `objective: "expected_score"`, which maximizes the expected number of correct
+  picks. Set `objective: "at_least_five"` to search for a card that maximizes
+  the simulated chance of getting at least five correct picks. Use 5,000–10,000
+  or more trials with `at_least_five` to reduce selection bias.
+- When `at_least_five` runs, the search uses `seed` and evaluates both the
+  expected-score card and the five-correct card (plus any supplied `card`) on
+  `eval_seed`. If you omit `eval_seed`, the engine derives a deterministic
+  non-overlapping seed in the JavaScript safe-integer range. The `optimization`
+  object reports `candidates_evaluated`, `max_candidates` (default 5,000, max
+  50,000), `complete`, `limit_reached`, and `result_kind` (`"exact_optimum"`
+  when all valid locked completions fit within `max_candidates`, otherwise
+  `"best_evaluated"`).
+- Pass `locks` (`three_zero`, `advance`, `zero_three`) to pin one or more teams
+  to slots. To compare two lock choices on the same outcomes, call the tool
+  twice with identical `seed` and `eval_seed`. The engine rejects locks that
+  already contradict finished results or pending matches.
 
 ## Code and tests
 

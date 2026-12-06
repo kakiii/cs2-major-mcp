@@ -44,12 +44,29 @@ func TestBuiltCLIAndMCP(t *testing.T) {
 		{"major": "2026singaporemajor", "stage": 4},
 		{"major": "2026singaporemajor"},
 		{"major": "2026singaporemajor", "stage": 1, "seed": 42},
+		{"major": "2026singaporemajor", "stage": 1, "objective": "bogus"},
+		{"major": "2026singaporemajor", "stage": 1, "objective": ""},
+		{"major": "2026singaporemajor", "stage": 1, "objective": nil},
+		{"major": "2026singaporemajor", "stage": 1, "locks": nil},
+		{"major": "2026singaporemajor", "stage": 1, "locks": map[string]any{"three_zero": nil}},
 	} {
 		result, err := session.CallTool(ctx, &mcp.CallToolParams{Name: "analyze_swiss", Arguments: input})
 		if err != nil || !result.IsError {
 			t.Fatalf("expected an invalid analyze_swiss argument error for %v: %+v (%v)", input, result, err)
 		}
 	}
+
+	locksFile := filepath.Join(t.TempDir(), "locks.json")
+	locks := major.Locks{Advance: []string{"M80"}}
+	locksData, err := json.Marshal(locks)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(locksFile, locksData, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	evalSeed := int64(100)
+	maxCandidates := 500
 
 	for _, tc := range []struct {
 		args  []string
@@ -60,6 +77,12 @@ func TestBuiltCLIAndMCP(t *testing.T) {
 		{[]string{"score", stageFile, cardFile}, "score_pickem", scoreInput{Stage: stage, Card: card}},
 		{[]string{"simulate", "--trials", "0100", stageFile, "--seed", "042", "--card", cardFile},
 			"simulate_pickem", simulateInput{Stage: stage, Card: &card, Trials: 100, Seed: 42}},
+		{[]string{"simulate", stageFile, "--trials", "200", "--seed", "42", "--objective", "at_least_five", "--eval-seed", "100", "--max-candidates", "500", "--locks", locksFile, "--card", cardFile},
+			"simulate_pickem", simulateInput{
+				Stage: stage, Card: &card, Trials: 200, Seed: 42,
+				Objective: major.ObjectiveAtLeastFive, EvalSeed: &evalSeed,
+				MaxCandidates: &maxCandidates, Locks: &locks,
+			}},
 	} {
 		cli, err := exec.CommandContext(ctx, binary, tc.args...).CombinedOutput()
 		if err != nil {
@@ -152,10 +175,36 @@ func TestBuiltCLIAndMCP(t *testing.T) {
 		{"stage": stage, "seed": nil},
 		{"stage": stage, "trials": nil},
 		{"stage": stage, "trials": "100"},
+		{"stage": stage, "card": nil},
+		{"stage": stage, "objective": nil},
+		{"stage": stage, "objective": ""},
+		{"stage": stage, "objective": "bogus"},
+		{"stage": stage, "eval_seed": nil},
+		{"stage": stage, "eval_seed": 99},
+		{"stage": stage, "max_candidates": nil},
+		{"stage": stage, "max_candidates": 0, "objective": "at_least_five"},
+		{"stage": stage, "locks": nil},
+		{"stage": stage, "locks": map[string]any{"three_zero": nil}, "objective": "at_least_five"},
+		{"stage": stage, "locks": map[string]any{"three_zero": []string{"PVISION"}}, "objective": "at_least_five"},
 	} {
 		result, err := session.CallTool(ctx, &mcp.CallToolParams{Name: "simulate_pickem", Arguments: input})
 		if err != nil || !result.IsError {
-			t.Fatalf("expected an invalid argument error: %+v, %v", result, err)
+			t.Fatalf("expected an invalid argument error for %v: %+v, %v", input, result, err)
+		}
+	}
+
+	nullLocksFile := filepath.Join(t.TempDir(), "null-locks.json")
+	if err := os.WriteFile(nullLocksFile, []byte(`{"three_zero": null}`), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	for _, cliArgs := range [][]string{
+		{"simulate", stageFile, "--objective", ""},
+		{"simulate", stageFile, "--objective", "at_least_five", "--max-candidates", "0"},
+		{"simulate", stageFile, "--eval-seed", "99"},
+		{"simulate", stageFile, "--objective", "at_least_five", "--locks", nullLocksFile},
+	} {
+		if out, err := exec.CommandContext(ctx, binary, cliArgs...).CombinedOutput(); err == nil {
+			t.Fatalf("CLI accepted invalid args %v: %s", cliArgs, out)
 		}
 	}
 }

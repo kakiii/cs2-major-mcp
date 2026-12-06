@@ -44,17 +44,30 @@ func run(ctx context.Context, args []string) error {
 	}
 	flags := flag.NewFlagSet(command, flag.ContinueOnError)
 	flags.SetOutput(io.Discard)
-	var cardPath string
+	var cardPath, locksPath string
 	trials, seed := int64(major.DefaultTrials), int64(0)
+	objective := major.ObjectiveExpectedScore
+	var evalSeedVal, maxCandidatesVal int64
+	var evalSeedSet, maxCandidatesSet bool
 	if command == "simulate" {
 		flags.StringVar(&cardPath, "card", "", "Pick'em card JSON file")
 		flags.Func("trials", "number of trials", decimalFlag(&trials))
 		flags.Func("seed", "random seed", decimalFlag(&seed))
+		flags.Func("objective", "optimization objective (expected_score or at_least_five)", func(arg string) error {
+			if arg != major.ObjectiveExpectedScore && arg != major.ObjectiveAtLeastFive {
+				return fmt.Errorf("objective must be %q or %q", major.ObjectiveExpectedScore, major.ObjectiveAtLeastFive)
+			}
+			objective = arg
+			return nil
+		})
+		flags.Func("eval-seed", "evaluation seed for at_least_five", optionalDecimalFlag(&evalSeedVal, &evalSeedSet))
+		flags.Func("max-candidates", "candidate limit for at_least_five", optionalDecimalFlag(&maxCandidatesVal, &maxCandidatesSet))
+		flags.StringVar(&locksPath, "locks", "", "Pick'em locks JSON file")
 	}
 	commandUsage := map[string]string{
 		"status":   "status STAGE.json",
 		"score":    "score STAGE.json CARD.json",
-		"simulate": "simulate STAGE.json [--card CARD.json] [--trials N] [--seed N]",
+		"simulate": "simulate STAGE.json [--card CARD.json] [--trials N] [--seed N] [--objective expected_score|at_least_five] [--eval-seed N] [--max-candidates N] [--locks LOCKS.json]",
 	}
 	flags.Usage = func() { fmt.Fprintln(os.Stderr, "usage: cs2-major "+commandUsage[command]) }
 
@@ -94,6 +107,13 @@ func run(ctx context.Context, args []string) error {
 			return err
 		}
 	}
+	var locks *major.Locks
+	if locksPath != "" {
+		locks = new(major.Locks)
+		if err := readJSON(locksPath, locks); err != nil {
+			return err
+		}
+	}
 
 	var output any
 	var err error
@@ -103,7 +123,23 @@ func run(ctx context.Context, args []string) error {
 	case "score":
 		output, err = major.ScoreCard(stage, *card)
 	case "simulate":
-		output, err = major.Simulate(stage, trials, seed, card)
+		opts := major.SimulateOptions{
+			Trials:    trials,
+			Seed:      seed,
+			Card:      card,
+			Objective: objective,
+			Locks:     locks,
+		}
+		if evalSeedSet {
+			opts.EvalSeed = &evalSeedVal
+		}
+		if maxCandidatesSet {
+			if maxCandidatesVal < 1 || maxCandidatesVal > major.MaxCandidatesLimit {
+				return fmt.Errorf("max_candidates must be between 1 and %d", major.MaxCandidatesLimit)
+			}
+			opts.MaxCandidates = int(maxCandidatesVal)
+		}
+		output, err = major.SimulateWithOptions(stage, opts)
 	}
 	if err != nil {
 		return err
@@ -121,6 +157,18 @@ func decimalFlag(dest *int64) func(string) error {
 	}
 }
 
+func optionalDecimalFlag(dest *int64, set *bool) func(string) error {
+	return func(arg string) error {
+		value, err := strconv.ParseInt(arg, 10, 64)
+		if err != nil {
+			return err
+		}
+		*dest = value
+		*set = true
+		return nil
+	}
+}
+
 func readJSON[T any](path string, dest *T) error {
 	data, err := os.ReadFile(path)
 	if err != nil {
@@ -130,6 +178,7 @@ func readJSON[T any](path string, dest *T) error {
 	if err != nil {
 		return err
 	}
+	disallowNull(schema)
 	resolved, err := schema.Resolve(nil)
 	if err != nil {
 		return err
@@ -138,6 +187,34 @@ func readJSON[T any](path string, dest *T) error {
 		return fmt.Errorf("%s: %w", path, err)
 	}
 	return nil
+}
+
+func disallowNull(s *jsonschema.Schema) {
+	if s == nil {
+		return
+	}
+	if len(s.Types) > 0 {
+		filtered := make([]string, 0, len(s.Types))
+		for _, typ := range s.Types {
+			if typ != "null" {
+				filtered = append(filtered, typ)
+			}
+		}
+		if len(filtered) == 1 {
+			s.Type = filtered[0]
+			s.Types = nil
+		} else if len(filtered) > 1 {
+			s.Types = filtered
+		}
+	}
+	for _, prop := range s.Properties {
+		disallowNull(prop)
+	}
+	disallowNull(s.AdditionalProperties)
+	disallowNull(s.Items)
+	for _, def := range s.Defs {
+		disallowNull(def)
+	}
 }
 
 func decodeJSON(data []byte, dest any, schema *jsonschema.Resolved) error {
