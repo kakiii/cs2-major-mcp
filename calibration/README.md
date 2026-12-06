@@ -225,3 +225,83 @@ fold. The pooled log loss fell by 0.0084 in BO1 (160 test series) and 0.0131
 in BO3 (137 test series). This pilot uses historical Majors from earlier
 experiments. It supports keeping the current production scale and treating the
 Austin gain as a result to verify on a separate event.
+
+## Evaluate dynamic team strength and rating uncertainty
+
+Run the dynamic rating benchmark from `calibration` with the locked environment:
+
+```sh
+uv run --locked python benchmark_dynamic.py
+```
+
+To rebuild `pre_major_activity.csv` from the pinned pre-Major Valve `live`
+standings, per-team detail pages, and Liquipedia participant rosters:
+
+```sh
+uv run --locked python build_dynamic_history.py --cache /tmp/cs2-major-dynamic-sources
+```
+
+Each Major uses the latest Valve `live` snapshot strictly before its start date
+at commit `f8c55f25`: Shanghai (`2024_11_25`, 5 days before), Austin
+(`2025_06_02`, 1 day before), Budapest (`2025_11_03`, 21 days before, identical
+to its invitation snapshot), and Cologne (`2026_06_01`, 1 day before). All 120
+entrants match their Liquipedia lineup with at least 4 of 5 players (116 exact
+5-of-5 matches and 4 verified stand-in/swap cases).
+
+To avoid double-counting pre-Major results already embedded in Valve VRS, the
+benchmark initializes each team's prior mean from the fold-scaled `live` VRS
+(`mu_0 = scale * VRS_live`, which matches standard 400-point Glicko units when
+`RD = 0`) and uses the `details/` match table strictly for pre-snapshot activity
+counts (`matches_last_30d`, `days_idle_to_snapshot`) to set initial uncertainty
+`RD_0`. Glicko-1 and Glicko-2 (`sigma_0 = 0.06`, `tau = 0.5`) update only on
+post-snapshot Major matches. `RD_base` is selected strictly on earlier inner
+folds from `{25, 50, 100, 150}` (fixed at `50` for Austin, which has no inner
+fold). Two cutoffs are evaluated on the same 297 held-out series:
+
+- `pre_stage`: predicts an entire stage before any match in that stage is
+  played (matching Pick'em lock time), updating only between stages.
+- `round_by_round`: predicts each `(stage, round)` simultaneously before
+  updating on that round's results (matching `#1`'s `vrs_with_form`).
+
+| Model (297 held-out series) | `pre_stage` log loss / Brier | `round_by_round` log loss / Brier |
+|---|---:|---:|
+| Calibrated VRS (`invitation` snapshot) | 0.6821 / 0.2400 | 0.6821 / 0.2400 |
+| Calibrated VRS (`live` pre-Major snapshot) | **0.6718 / 0.2350** | **0.6718 / 0.2350** |
+| `vrs_with_form` (`live` VRS) | 0.6730 / 0.2355 | 0.6750 / 0.2363 |
+| Glicko-1 (`live` VRS prior + `RD_0`) | 0.6758 / 0.2372 | 0.6774 / 0.2380 |
+| Glicko-2 (`live` VRS prior + `RD_0` + `sigma`) | 0.6757 / 0.2373 | 0.6766 / 0.2380 |
+
+Switching from the one-month-earlier `invitation` VRS snapshot to the latest
+pre-Major `live` VRS snapshot lowered pooled log loss by 0.0103 (0.6821 to
+0.6718) and Brier score by 0.0050. Every held-out Major improved overall, and
+BO3 log loss dropped from 0.6826 to 0.6502 (-0.0324). Pooled BO1 log loss rose
+by 0.0087 (0.6817 to 0.6904), driven by Austin BO1s under Shanghai's steeper
+`live` slope (0.52 versus 0.40); Budapest's -0.0060 improvement also came
+solely from the training slope (0.28 versus 0.21) because Budapest's `live` and
+`invitation` snapshots are identical. On top of the same `live` VRS baseline,
+Glicko-1 and Glicko-2 improved slightly at Austin and Cologne, but inner-fold
+selection on Austin chose `RD_base = 150` and over-reacted at Budapest.
+Updating once per completed stage (`pre_stage`) beat single-round updates
+(`round_by_round`) for all three dynamic methods. Note also that single-match
+Glicko-2 periods with fixed `sigma_0 = 0.06` add ~10.4 RD points of drift per
+round, slightly inflating low initial RDs during `round_by_round` updates.
+
+Two descriptive audits (not tuned or fitted) accompany the benchmark:
+
+- **30-day inactivity audit (Austin and Cologne; Budapest excluded for its
+  21-day snapshot gap):** Active teams (`>= 1` match in the 30 days before the
+  snapshot, `n = 61`) won 57.4% of opening matches versus 57.8% expected.
+  Teams with 0 matches in the 30 days before the snapshot (`n = 3`: Austin
+  Complexity, Austin Imperial, Cologne BIG) went 0–3 versus 54.5% expected
+  (0–4 versus 45.8% expected when including teams idle `>= 30` days before
+  their first stage). The direction matches the inactivity hypothesis, but the
+  sample is too small to fit a penalty.
+- **Per-team residual volatility (297 held-out series, `calibrated_vrs_live`):**
+  Comparing observed Brier score to expected Bernoulli variance `p(1 - p)`:
+  Falcons (`n = 13`, ratio `1.895`) and Vitality (`n = 12`, ratio `1.309`) had
+  higher residual variance than expected, while NAVI (`n = 17`, ratio `0.755`)
+  and Spirit (`n = 12`, 12–0, ratio `0.606`) were steadier. Sample sizes remain
+  too small for team-specific volatility parameters.
+
+Keep calibrated VRS as the production model, and prefer the latest pre-event
+`live` VRS snapshot over a one-month-old invitation snapshot when available.
