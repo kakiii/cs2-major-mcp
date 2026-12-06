@@ -1,0 +1,121 @@
+event,team,first_stage,first_stage_start_date,snapshot_date,snapshot_stale_days,invitation_vrs,live_vrs,roster_overlap,matches_last_30d,matches_6m,last_match_date,days_idle_to_snapshot,days_idle_to_first_stage,detail_file
+shanghai-2024,3dmax,2,2024-12-05,2024-11-25,5,1367,1493,5,6,89,2024-11-22,3,13,details/2024_11_25/0013--3dmax--djoko-ex3rcice-graviti-lucky-maka.md
+shanghai-2024,big,1,2024-11-30,2024-11-25,5,1314,1408,5,6,41,2024-11-22,3,8,details/2024_11_25/0019--big--jdc-krimbo-rigon-syrson-tabsen.md
+shanghai-2024,cloud9,1,2024-11-30,2024-11-25,5,1030,1208,5,5,31,2024-11-19,6,11,details/2024_11_25/0039--cloud9--ax1le-boombl4-heavygod-icy-interz.md
+shanghai-2024,complexity,1,2024-11-30,2024-11-25,5,1468,1485,5,4,39,2024-11-14,11,16,details/2024_11_25/0014--complexity--elige-floppy-grim-hallzerk-jt.md
+shanghai-2024,faze,2,2024-12-05,2024-11-25,5,1605,1635,5,8,39,2024-11-19,6,16,details/2024_11_25/0007--faze--broky-frozen-karrigan-rain-ropz.md
+shanghai-2024,flyquest,1,2024-11-30,2024-11-25,5,1274,1358,5,4,37,2024-11-13,12,17,details/2024_11_25/0020--flyquest--alistair-dexter-ins-liazz-vexite.md
+shanghai-2024,fnatic,1,2024-11-30,2024-11-25,5,1209,1317,5,6,54,2024-11-20,5,10,details/2024_11_25/0022--fnatic--blamef-bodyy-krimz-matys-nawwk.md
+shanghai-2024,furia,1,2024-11-30,2024-11-25,5,1593,1559,5,6,44,2024-11-15,10,15,details/2024_11_25/0010--furia--chelo-fallen-kscerato-skullz-yuurih.md
+shanghai-2024,g2,2,2024-12-05,2024-11-25,5,1970,1962,5,8,37,2024-11-23,2,12,details/2024_11_25/0001--g2--hunter--m0nesy-malbsmd-niko-snax.md
+shanghai-2024,gamerlegion,1,2024-11-30,2024-11-25,5,1114,1255,5,6,51,2024-11-20,5,10,details/2024_11_25/0029--gamerlegion--fl4mus-sl3nd-tauson-volt-ztr.md
+shanghai-2024,heroic,2,2024-12-05,2024-11-25,5,1603,1626,5,7,46,2024-11-23,2,12,details/2024_11_25/0008--heroic--degster-kyxsan-nertz-sjuush-teses.md
+shanghai-2024,imperial,1,2024-11-30,2024-11-25,5,1148,1228,5,6,74,2024-11-15,10,15,details/2024_11_25/0035--imperial--decenty-felps-noway-try-vini.md
+shanghai-2024,liquid,1,2024-11-30,2024-11-25,5,1544,1548,5,6,31,2024-11-14,11,16,details/2024_11_25/0011--liquid--jks-naf-twistzz-ultimate-yekindar.md
+shanghai-2024,mibr,1,2024-11-30,2024-11-25,5,1172,1294,5,3,66,2024-11-13,12,17,details/2024_11_25/0025--mibr--drop-exit-insani-lucaozy-saffee.md
+shanghai-2024,mouz,2,2024-12-05,2024-11-25,5,1678,1712,5,6,30,2024-11-18,7,17,details/2024_11_25/0006--mouz--brollan-jimpphat-siuhy-torzsi-xertion.md
+shanghai-2024,natus vincere,2,2024-12-05,2024-11-25,5,1887,1861,5,6,41,2024-11-18,7,17,details/2024_11_25/0002--natus_vincere--aleksib-b1t-im-jl-w0nderful.md
+shanghai-2024,pain,1,2024-11-30,2024-11-25,5,1402,1445,5,5,98,2024-11-13,12,17,details/2024_11_25/0017--pain--biguzera-kauez-lux-nqz-snow.md
+shanghai-2024,passion ua,1,2024-11-30,2024-11-25,5,999,1156,5,8,99,2024-11-23,2,7,details/2024_11_25/0045--passion_ua--fear-jackasmo-jambo-s-chilla-zerrofix.md
+shanghai-2024,rare atom,1,2024-11-30,2024-11-25,5,857,929,5,7,31,2024-11-12,13,18,details/2024_11_25/0089--rare_atom--childking-kaze-l1hang-somebody-summer.md
+shanghai-2024,spirit,2,2024-12-05,2024-11-25,5,1843,1821,5,11,38,2024-11-24,1,11,details/2024_11_25/0004--spirit--chopper-donk-magixx-sh1ro-zont1x.md
+shanghai-2024,the mongolz,1,2024-11-30,2024-11-25,5,1716,1748,5,5,54,2024-11-12,13,18,details/2024_11_25/0005--the_mongolz--910-blitz-mzinho-senzu-techno.md
+shanghai-2024,virtus.pro,1,2024-11-30,2024-11-25,5,1451,1466,5,4,35,2024-11-22,3,8,details/2024_11_25/0016--virtus_pro--electronic-fame-fl1t-jame-n0rb3r7.md
+shanghai-2024,vitality,2,2024-12-05,2024-11-25,5,1817,1835,5,7,36,2024-11-18,7,17,details/2024_11_25/0003--vitality--apex-flamez-mezii-spinx-zywoo.md
+shanghai-2024,wildcard,1,2024-11-30,2024-11-25,5,1112,1236,5,3,67,2024-11-13,12,17,details/2024_11_25/0032--wildcard--jba-phzy-sonic-stanislaw-susp.md
+austin-2025,3dmax,2,2025-06-07,2025-06-02,1,1671,1585,5,3,36,2025-05-21,12,17,details/2025_06_02/0012--3dmax--bodyy-ex3rcice-graviti-lucky-maka.md
+austin-2025,aurora,3,2025-06-12,2025-06-02,1,1754,1742,5,13,49,2025-05-23,10,20,details/2025_06_02/0006--aurora--jottaaa-maj3r-wicadia-woxic-xantares.md
+austin-2025,b8,1,2025-06-03,2025-06-02,1,1227,1275,5,6,49,2025-05-11,22,23,details/2025_06_02/0020--b8--alex666-esenthial-headtr1ck-kensizor-npl.md
+austin-2025,betboom,1,2025-06-03,2025-06-02,1,1120,1102,5,4,50,2025-05-15,18,19,details/2025_06_02/0036--betboom--ax1le-boombl4-magnojez-s1ren-zorte.md
+austin-2025,chinggis warriors,1,2025-06-03,2025-06-02,1,1077,1087,5,3,70,2025-05-03,30,31,details/2025_06_02/0040--chinggis_warriors--ariucle-controlez-cool4st-efire-roux.md
+austin-2025,complexity,1,2025-06-03,2025-06-02,1,1542,1433,4,0,30,2025-04-22,41,42,details/2025_06_02/0017--complexity--cxzi-grim-hallzerk-jt-nicx.md
+austin-2025,falcons,2,2025-06-07,2025-06-02,1,1927,1888,5,7,44,2025-05-24,9,14,details/2025_06_02/0004--falcons--kyxsan-m0nesy-magisk-niko-teses.md
+austin-2025,faze,2,2025-06-07,2025-06-02,1,1750,1609,4,3,33,2025-05-21,12,17,details/2025_06_02/0010--faze--elige-frozen-karrigan-s1mple-skullz.md
+austin-2025,fluxo,1,2025-06-03,2025-06-02,1,902,999,5,4,54,2025-05-11,22,23,details/2025_06_02/0055--fluxo--art-kye-mlhzin-piriajr-zevy.md
+austin-2025,flyquest,1,2025-06-03,2025-06-02,1,1094,1213,5,5,25,2025-05-16,17,18,details/2025_06_02/0024--flyquest--ins-liazz-nettik-regali-vexite.md
+austin-2025,furia,2,2025-06-07,2025-06-02,1,1192,1443,5,10,36,2025-05-21,12,17,details/2025_06_02/0016--furia--fallen-kscerato-molodoy-yekindar-yuurih.md
+austin-2025,g2,3,2025-06-12,2025-06-02,1,1830,1636,5,9,39,2025-05-21,12,22,details/2025_06_02/0007--g2--hades-heavygod-hunter--malbsmd-snax.md
+austin-2025,heroic,1,2025-06-03,2025-06-02,1,1424,1552,5,6,39,2025-05-21,12,13,details/2025_06_02/0013--heroic--lnz-sunpayus-tn1r-xfl0ud-yxngstxr.md
+austin-2025,imperial,1,2025-06-03,2025-06-02,1,1071,1074,5,0,33,2025-05-02,31,32,details/2025_06_02/0041--imperial--chayjesus-decenty-noway-try-vini.md
+austin-2025,legacy,1,2025-06-03,2025-06-02,1,967,1035,5,12,69,2025-05-20,13,14,details/2025_06_02/0049--legacy--dumau-latto-lux-n1ssim-saadzin.md
+austin-2025,liquid,3,2025-06-12,2025-06-02,1,1587,1538,5,3,33,2025-05-21,12,22,details/2025_06_02/0014--liquid--naf-nertz-siuhy-twistzz-ultimate.md
+austin-2025,lynn vision,1,2025-06-03,2025-06-02,1,1114,1212,5,9,52,2025-05-20,13,14,details/2025_06_02/0025--lynn_vision--c4llm3su3-emiliaqaq-starry-westmelon-z4kr.md
+austin-2025,m80,2,2025-06-07,2025-06-02,1,1060,1029,5,3,24,2025-05-12,21,26,details/2025_06_02/0050--m80--lake-reck-s1n-slaxz--swisher.md
+austin-2025,metizport,1,2025-06-03,2025-06-02,1,964,959,5,2,51,2025-05-10,23,24,details/2025_06_02/0060--metizport--adamb-hampus-isak-l00m1-plopski.md
+austin-2025,mibr,2,2025-06-07,2025-06-02,1,1183,1352,5,6,32,2025-05-16,17,22,details/2025_06_02/0019--mibr--brnz4n-exit-insani-lucaozy-saffee.md
+austin-2025,mouz,3,2025-06-12,2025-06-02,1,1930,1922,5,6,44,2025-05-25,8,18,details/2025_06_02/0002--mouz--brollan-jimpphat-spinx-torzsi-xertion.md
+austin-2025,natus vincere,3,2025-06-12,2025-06-02,1,1632,1632,5,5,31,2025-05-16,17,27,details/2025_06_02/0008--natus_vincere--aleksib-b1t-im-jl-w0nderful.md
+austin-2025,nemiga,1,2025-06-03,2025-06-02,1,1060,1045,5,5,52,2025-05-27,6,7,details/2025_06_02/0045--nemiga--1eer-khan-riskyb0b-xant3r-zweih.md
+austin-2025,nrg,1,2025-06-03,2025-06-02,1,1030,1121,5,13,70,2025-05-20,13,14,details/2025_06_02/0032--nrg--br0-hext-jeorge-nitr0-osee.md
+austin-2025,og,1,2025-06-03,2025-06-02,1,1082,1097,5,6,59,2025-05-18,15,16,details/2025_06_02/0038--og--buzz-chr1zn-f1ku-nicoodoz-spooke.md
+austin-2025,pain,2,2025-06-07,2025-06-02,1,1345,1225,5,4,37,2025-05-13,20,25,details/2025_06_02/0023--pain--biguzera-dav1deus-dgt-nqz-snow.md
+austin-2025,spirit,3,2025-06-12,2025-06-02,1,1852,1905,5,7,40,2025-05-18,15,25,details/2025_06_02/0003--spirit--chopper-donk-magixx-sh1ro-zont1x.md
+austin-2025,the mongolz,3,2025-06-12,2025-06-02,1,1800,1790,5,9,42,2025-05-24,9,19,details/2025_06_02/0005--the_mongolz--910-blitz-mzinho-senzu-techno.md
+austin-2025,tyloo,1,2025-06-03,2025-06-02,1,1117,1358,5,11,59,2025-05-18,15,16,details/2025_06_02/0018--tyloo--attacker-jamyoung-jee-mercury-moseyuh.md
+austin-2025,virtus.pro,2,2025-06-07,2025-06-02,1,1566,1452,5,5,31,2025-05-14,19,24,details/2025_06_02/0015--virtus_pro--electronic-fame-fl1t-fl4mus-icy.md
+austin-2025,vitality,3,2025-06-12,2025-06-02,1,2117,2124,5,7,37,2025-05-25,8,18,details/2025_06_02/0001--vitality--apex-flamez-mezii-ropz-zywoo.md
+austin-2025,wildcard,1,2025-06-03,2025-06-02,1,1113,1037,5,2,35,2025-05-15,18,19,details/2025_06_02/0048--wildcard--jba-phzy-sonic-stanislaw-susp.md
+budapest-2025,3dmax,2,2025-11-29,2025-11-03,21,1677,1677,5,17,51,2025-10-29,5,31,details/2025_11_03/0012--3dmax--bodyy-ex3rcice-graviti-lucky-maka.md
+budapest-2025,astralis,2,2025-11-29,2025-11-03,21,1613,1613,5,8,41,2025-10-30,4,30,details/2025_11_03/0014--astralis--device-hooxi-jabbi-magisk-staehr.md
+budapest-2025,aurora,2,2025-11-29,2025-11-03,21,1829,1829,5,18,49,2025-11-01,2,28,details/2025_11_03/0005--aurora--jottaaa-maj3r-wicadia-woxic-xantares.md
+budapest-2025,b8,1,2025-11-24,2025-11-03,21,1571,1571,5,7,35,2025-10-31,3,24,details/2025_11_03/0017--b8--alex666-esenthial-headtr1ck-kensizor-npl.md
+budapest-2025,falcons,3,2025-12-04,2025-11-03,21,1869,1869,5,6,27,2025-10-12,22,53,details/2025_11_03/0003--falcons--kyousuke-kyxsan-m0nesy-niko-teses.md
+budapest-2025,faze,1,2025-11-24,2025-11-03,21,1659,1659,5,12,30,2025-10-16,18,39,details/2025_11_03/0013--faze--broky-frozen-karrigan-rain-twistzz.md
+budapest-2025,fluxo,1,2025-11-24,2025-11-03,21,1164,1164,5,5,47,2025-10-14,20,41,details/2025_11_03/0042--fluxo--art-decenty-kye-lucaozy-zevy.md
+budapest-2025,flyquest,1,2025-11-24,2025-11-03,21,1327,1327,5,5,28,2025-10-30,4,25,details/2025_11_03/0033--flyquest--ins-jks-nettik-regali-vexite.md
+budapest-2025,fnatic,1,2025-11-24,2025-11-03,21,1424,1424,5,12,67,2025-10-29,5,26,details/2025_11_03/0022--fnatic--blamef-fear-jackasmo-jambo-krimz.md
+budapest-2025,furia,3,2025-12-04,2025-11-03,21,1948,1948,5,9,55,2025-10-19,15,46,details/2025_11_03/0001--furia--fallen-kscerato-molodoy-yekindar-yuurih.md
+budapest-2025,g2,3,2025-12-04,2025-11-03,21,1755,1755,5,5,38,2025-10-08,26,57,details/2025_11_03/0009--g2--heavygod-hunter--malbsmd-matys-sunpayus.md
+budapest-2025,gamerlegion,1,2025-11-24,2025-11-03,21,1561,1561,5,13,42,2025-11-01,2,23,details/2025_11_03/0018--gamerlegion--hypex-pr-rez-tauson-ztr.md
+budapest-2025,imperial,1,2025-11-24,2025-11-03,21,1336,1336,5,5,44,2025-11-01,2,23,details/2025_11_03/0030--imperial--chelo-noway-skullz-try-vini.md
+budapest-2025,legacy,1,2025-11-24,2025-11-03,21,1748,1748,5,14,62,2025-11-01,2,23,details/2025_11_03/0010--legacy--dumau-latto-lux-n1ssim-saadzin.md
+budapest-2025,liquid,2,2025-11-29,2025-11-03,21,1730,1730,5,10,43,2025-10-31,3,29,details/2025_11_03/0011--liquid--elige-naf-nertz-siuhy-ultimate.md
+budapest-2025,lynn vision,1,2025-11-24,2025-11-03,21,1269,1269,5,3,38,2025-10-15,19,40,details/2025_11_03/0035--lynn_vision--c4llm3su3-emiliaqaq-starry-westmelon-z4kr.md
+budapest-2025,m80,1,2025-11-24,2025-11-03,21,1252,1252,5,3,50,2025-11-02,1,22,details/2025_11_03/0039--m80--hext-lake-s1n-slaxz--swisher.md
+budapest-2025,mibr,2,2025-11-29,2025-11-03,21,1365,1365,5,9,39,2025-10-28,6,32,details/2025_11_03/0026--mibr--brnz4n-exit-insani-kl1m-qikert.md
+budapest-2025,mouz,3,2025-12-04,2025-11-03,21,1795,1795,5,7,36,2025-10-12,22,53,details/2025_11_03/0007--mouz--brollan-jimpphat-spinx-torzsi-xertion.md
+budapest-2025,natus vincere,2,2025-11-29,2025-11-03,21,1821,1821,5,10,36,2025-10-19,15,41,details/2025_11_03/0006--natus_vincere--aleksib-b1t-im-makazze-w0nderful.md
+budapest-2025,ninjas in pyjamas,1,2025-11-24,2025-11-03,21,1336,1336,5,3,47,2025-10-28,6,27,details/2025_11_03/0029--ninjas_in_pyjamas--ewjerkz-r1nkle-sjuush-snappi-xkacpersky.md
+budapest-2025,nrg,1,2025-11-24,2025-11-03,21,1129,1129,5,3,42,2025-10-26,8,29,details/2025_11_03/0049--nrg--br0-jeorge-nitr0-sonic-xotic.md
+budapest-2025,pain,3,2025-12-04,2025-11-03,21,1555,1555,5,7,36,2025-10-31,3,34,details/2025_11_03/0019--pain--biguzera-dav1deus-dgt-nqz-snow.md
+budapest-2025,parivision,1,2025-11-24,2025-11-03,21,1420,1420,5,4,68,2025-10-12,22,43,details/2025_11_03/0023--parivision--aw-belchonokk-jame-nota-xielo.md
+budapest-2025,passion ua,2,2025-11-29,2025-11-03,21,1347,1347,5,0,26,2025-09-30,34,60,details/2025_11_03/0027--passion_ua--grim-hallzerk-jt-kvem-nicx.md
+budapest-2025,rare atom,1,2025-11-24,2025-11-03,21,1071,1071,5,7,36,2025-10-17,17,38,details/2025_11_03/0057--rare_atom--childking-l1hang-marek-summer-tiger.md
+budapest-2025,red canids,1,2025-11-24,2025-11-03,21,1141,1141,5,9,60,2025-10-19,15,36,details/2025_11_03/0047--red_canids--chayjesus-drop-history-kauez-venomzera.md
+budapest-2025,spirit,3,2025-12-04,2025-11-03,21,1773,1773,5,4,29,2025-10-10,24,55,details/2025_11_03/0008--spirit--chopper-donk-sh1ro-zont1x-zweih.md
+budapest-2025,the huns,1,2025-11-24,2025-11-03,21,1136,1136,5,7,38,2025-10-17,17,38,details/2025_11_03/0048--the_huns--bart4k-cobrazera-nin9-sk0r-xerolte.md
+budapest-2025,the mongolz,3,2025-12-04,2025-11-03,21,1859,1859,5,10,47,2025-10-19,15,46,details/2025_11_03/0004--the_mongolz--910-blitz-mzinho-senzu-techno.md
+budapest-2025,tyloo,2,2025-11-29,2025-11-03,21,1436,1436,5,3,38,2025-10-15,19,45,details/2025_11_03/0021--tyloo--attacker-jamyoung-jee-mercury-moseyuh.md
+budapest-2025,vitality,3,2025-12-04,2025-11-03,21,1908,1908,5,7,36,2025-10-12,22,53,details/2025_11_03/0002--vitality--apex-flamez-mezii-ropz-zywoo.md
+cologne-2026,9z,2,2026-06-06,2026-06-01,1,1508,1633,5,7,58,2026-05-29,3,8,details/2026_06_01/0015--9z--dgt-huasopeek-luchov-max-meyern.md
+cologne-2026,astralis,2,2026-06-06,2026-06-01,1,1800,1721,5,4,39,2026-05-13,19,24,details/2026_06_01/0010--astralis--hooxi-jabbi-phzy-ryu-staehr.md
+cologne-2026,aurora,3,2026-06-11,2026-06-01,1,1742,1741,5,6,41,2026-05-15,17,27,details/2026_06_01/0008--aurora--maj3r-soulfly-wicadia-woxic-xantares.md
+cologne-2026,b8,1,2026-06-02,2026-06-01,1,1547,1582,5,8,45,2026-05-22,10,11,details/2026_06_01/0016--b8--alex666-esenthial-kensizor-npl-s1zzi.md
+cologne-2026,betboom,1,2026-06-02,2026-06-01,1,1471,1562,5,5,55,2026-05-17,15,16,details/2026_06_01/0017--betboom--boombl4-fl4mus-magnojez-s1ren-zorte.md
+cologne-2026,big,1,2026-06-02,2026-06-01,1,1445,1416,5,0,52,2026-04-27,35,36,details/2026_06_01/0028--big--blamef-faven-gr1ks-jdc-tabsen.md
+cologne-2026,falcons,3,2026-06-11,2026-06-01,1,1823,1954,5,12,41,2026-05-24,8,18,details/2026_06_01/0003--falcons--karrigan-kyousuke-m0nesy-niko-teses.md
+cologne-2026,flyquest,1,2026-06-02,2026-06-01,1,1164,1112,5,3,21,2026-05-12,20,21,details/2026_06_01/0083--flyquest--ins-jks-nettik-story-vexite.md
+cologne-2026,furia,3,2026-06-11,2026-06-01,1,1730,1716,5,5,41,2026-05-15,17,27,details/2026_06_01/0011--furia--fallen-kscerato-molodoy-yekindar-yuurih.md
+cologne-2026,fut,2,2026-06-06,2026-06-01,1,1808,1694,5,3,42,2026-05-13,19,24,details/2026_06_01/0012--fut--cmtry-dem0n-dziugss-krabeni-launx.md
+cologne-2026,g2,2,2026-06-06,2026-06-01,1,1673,1683,5,6,52,2026-05-15,17,22,details/2026_06_01/0013--g2--heavygod-hunter--matys-nertz-sunpayus.md
+cologne-2026,gaimin gladiators,1,2026-06-02,2026-06-01,1,1319,1233,5,2,31,2026-05-22,10,11,details/2026_06_01/0055--gaimin_gladiators--felps-hen1-jota-luken-nekiz.md
+cologne-2026,gamerlegion,1,2026-06-02,2026-06-01,1,1566,1724,5,8,41,2026-05-17,15,16,details/2026_06_01/0009--gamerlegion--hypex-pr-rez-snax-tauson.md
+cologne-2026,heroic,1,2026-06-02,2026-06-01,1,1482,1420,5,6,42,2026-05-28,4,5,details/2026_06_01/0027--heroic--chr1zn-nilo-susp-xfl0ud-yxngstxr.md
+cologne-2026,legacy,2,2026-06-06,2026-06-01,1,1562,1856,5,11,41,2026-05-24,8,13,details/2026_06_01/0006--legacy--art-dumau-latto-n1ssim-saadzin.md
+cologne-2026,liquid,1,2026-06-02,2026-06-01,1,1267,1304,5,6,36,2026-05-21,11,12,details/2026_06_01/0045--liquid--elige-malbsmd-naf-siuhy-ultimate.md
+cologne-2026,lynn vision,1,2026-06-02,2026-06-01,1,1249,1443,5,8,31,2026-05-21,11,12,details/2026_06_01/0024--lynn_vision--c4llm3su3-emiliaqaq-starry-westmelon-z4kr.md
+cologne-2026,m80,1,2026-06-02,2026-06-01,1,1417,1385,5,10,46,2026-05-28,4,5,details/2026_06_01/0033--m80--jba-lake-s1n-slaxz--swisher.md
+cologne-2026,mibr,1,2026-06-02,2026-06-01,1,1402,1535,5,5,45,2026-05-23,9,10,details/2026_06_01/0020--mibr--brnz4n-insani-kl1m-lnz-venomzera.md
+cologne-2026,monte,2,2026-06-06,2026-06-01,1,1529,1517,5,5,33,2026-05-13,19,24,details/2026_06_01/0021--monte--afro-azuwu-bymas-gizmy-rainwaker.md
+cologne-2026,mouz,3,2026-06-11,2026-06-01,1,1730,1859,4,14,43,2026-05-23,9,19,details/2026_06_01/0005--mouz--jl-spinx-torzsi-xelex-xertion.md
+cologne-2026,natus vincere,3,2026-06-11,2026-06-01,1,1885,1940,5,8,45,2026-05-17,15,25,details/2026_06_01/0004--natus_vincere--aleksib-b1t-im-makazze-w0nderful.md
+cologne-2026,nrg,1,2026-06-02,2026-06-01,1,1375,1247,5,4,33,2026-05-20,12,13,details/2026_06_01/0052--nrg--br0-grim-nitr0-osee-sonic.md
+cologne-2026,pain,2,2026-06-06,2026-06-01,1,1532,1549,4,8,34,2026-05-21,11,16,details/2026_06_01/0019--pain--biguzera-piriajr-saffee-snow-vsm.md
+cologne-2026,parivision,3,2026-06-11,2026-06-01,1,1747,1679,5,8,44,2026-05-22,10,20,details/2026_06_01/0014--parivision--belchonokk-jame-nota-xielo-zweih.md
+cologne-2026,sharks,1,2026-06-02,2026-06-01,1,1334,1354,5,9,54,2026-05-29,3,4,details/2026_06_01/0038--sharks--doc-gafolo-koala-maxxkor-rdnzao.md
+cologne-2026,sinners,1,2026-06-02,2026-06-01,1,1379,1378,5,3,50,2026-05-13,19,20,details/2026_06_01/0034--sinners--beastik-kisserek-modo-shock-stressarn.md
+cologne-2026,spirit,2,2026-06-06,2026-06-01,1,1807,1990,5,6,34,2026-05-17,15,20,details/2026_06_01/0002--spirit--donk-magixx-sh1ro-tn1r-zont1x.md
+cologne-2026,the mongolz,3,2026-06-11,2026-06-01,1,1791,1763,5,10,41,2026-05-22,10,20,details/2026_06_01/0007--the_mongolz--910-blitz-cobrazera-mzinho-techno.md
+cologne-2026,thunder downunder,1,2026-06-02,2026-06-01,1,1224,1181,5,8,45,2026-05-27,5,6,details/2026_06_01/0064--thunder_downunder--alistair-asap-dexter-liazz-tjp.md
+cologne-2026,tyloo,1,2026-06-02,2026-06-01,1,1348,1395,5,12,41,2026-05-28,4,5,details/2026_06_01/0032--tyloo--jamyoung-jee-mercury-moseyuh-zero.md
+cologne-2026,vitality,3,2026-06-11,2026-06-01,1,2081,2024,5,7,42,2026-05-15,17,27,details/2026_06_01/0001--vitality--apex-flamez-mezii-ropz-zywoo.md
