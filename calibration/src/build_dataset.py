@@ -265,7 +265,9 @@ def main():
         "--cache", type=Path, help="Read/write pinned source files in this directory."
     )
     parser.add_argument(
-        "--output", type=Path, default=Path(__file__).with_name("swiss.csv")
+        "--output",
+        type=Path,
+        default=Path(__file__).resolve().parent.parent / "data/swiss.csv",
     )
     args = parser.parse_args()
     if args.cache:

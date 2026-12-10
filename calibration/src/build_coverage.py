@@ -25,7 +25,7 @@ from build_dataset import (
     vrs_path,
 )
 
-DATA_FILE = Path(__file__).with_name("non_major_swiss.csv")
+DATA_FILE = Path(__file__).resolve().parent.parent / "data/non_major_swiss.csv"
 
 
 @dataclass(frozen=True)

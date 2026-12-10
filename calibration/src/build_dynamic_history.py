@@ -24,8 +24,9 @@ from build_dataset import (
     get_template,
 )
 
-DATA_FILE = Path(__file__).with_name("pre_major_activity.csv")
-SWISS_DATA = Path(__file__).with_name("swiss.csv")
+DATA_DIR = Path(__file__).resolve().parent.parent / "data"
+DATA_FILE = DATA_DIR / "pre_major_activity.csv"
+SWISS_DATA = DATA_DIR / "swiss.csv"
 
 # Latest Valve live snapshot strictly before each Major start date at VRS_COMMIT.
 LIVE_SNAPSHOTS = {

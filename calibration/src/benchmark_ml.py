@@ -16,7 +16,7 @@ from sklearn.preprocessing import StandardScaler
 
 from backtest import Match, backtest, fit, load, losses, metrics, probability
 
-DATA_FILE = Path(__file__).with_name("swiss.csv")
+DATA_FILE = Path(__file__).resolve().parent.parent / "data/swiss.csv"
 BASELINE_REVISION = "c44beda545472c8f1e1d6d007fc79054d0d4d349"
 LOGISTIC = {"C": 1.0, "solver": "lbfgs", "max_iter": 1000}
 BOOSTED_TREE = {

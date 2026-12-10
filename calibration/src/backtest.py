@@ -188,7 +188,9 @@ def evaluate(rows):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--data", type=Path, default=Path(__file__).with_name("swiss.csv")
+        "--data",
+        type=Path,
+        default=Path(__file__).resolve().parent.parent / "data/swiss.csv",
     )
     args = parser.parse_args()
     print(json.dumps(evaluate(load(args.data)), indent=2, allow_nan=False))

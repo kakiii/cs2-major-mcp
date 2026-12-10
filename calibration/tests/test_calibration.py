@@ -10,13 +10,15 @@ from mwparserfromhell import parse
 from backtest import evaluate, load, probability
 from build_dataset import series_result, team_key
 
-HERE = Path(__file__).parent
+CALIBRATION_DIR = Path(__file__).resolve().parent.parent
+DATA_DIR = CALIBRATION_DIR / "data"
+SRC_DIR = CALIBRATION_DIR / "src"
 
 
 class TestCalibration(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.rows = load(HERE / "swiss.csv")
+        cls.rows = load(DATA_DIR / "swiss.csv")
         cls.report = evaluate(cls.rows)
 
     def test_pinned_match_counts(self):
@@ -27,7 +29,8 @@ class TestCalibration(unittest.TestCase):
     def test_austin_rounds_against_existing_fixture(self):
         fixture = json.loads(
             (
-                HERE.parent / "internal/major/testdata/austin-2025-stage-1.json"
+                CALIBRATION_DIR.parent
+                / "internal/major/testdata/austin-2025-stage-1.json"
             ).read_text()
         )
         expected = {
@@ -68,7 +71,9 @@ class TestCalibration(unittest.TestCase):
 class TestInput(unittest.TestCase):
     def test_backtest_imports_without_wiki_parser(self):
         subprocess.run(
-            [sys.executable, "-E", "-S", "-c", "import backtest"], cwd=HERE, check=True
+            [sys.executable, "-E", "-S", "-c", "import backtest"],
+            cwd=SRC_DIR,
+            check=True,
         )
 
     def test_csv_rejects_winner_outside_pair(self):

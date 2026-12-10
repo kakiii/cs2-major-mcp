@@ -10,7 +10,7 @@ from benchmark_ml import Predictions, summarize
 from build_coverage import DATA_FILE, EXTERNAL_EVENTS
 from build_dataset import EVENTS
 
-MAJOR_DATA = Path(__file__).with_name("swiss.csv")
+MAJOR_DATA = Path(__file__).resolve().parent.parent / "data/swiss.csv"
 HOLDOUTS = ("austin-2025", "budapest-2025", "cologne-2026")
 
 

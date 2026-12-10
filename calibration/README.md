@@ -13,16 +13,16 @@ from the repository root:
 ```sh
 cd calibration
 uv sync --locked
-uv run --no-sync python backtest.py
+uv run --no-sync python src/backtest.py
 uv run --no-sync pytest
 ```
 
-The backtest and CI tests read the committed `swiss.csv` without fetching match
+The backtest and CI tests read the committed `data/swiss.csv` without fetching match
 data. To rebuild the CSV, run the following command separately. It fetches the
 pinned sources only when they are missing from the cache.
 
 ```sh
-uv run --no-sync python build_dataset.py --cache /tmp/cs2-major-calibration-sources
+uv run --no-sync python src/build_dataset.py --cache /tmp/cs2-major-calibration-sources
 ```
 
 The dataset contains match facts rather than copies of source articles.
@@ -76,7 +76,7 @@ playoff prediction are outside this calibration change.
 Run the benchmark from `calibration` with the locked Python 3.15 environment.
 
 ```sh
-uv run --locked python benchmark_ml.py
+uv run --locked python src/benchmark_ml.py
 ```
 
 The benchmark compares the shared VRS calibration, regularized logistic
@@ -139,7 +139,7 @@ benchmark reuses the same four historical Majors.
 ## Compare calibrated SVMs
 
 ```sh
-uv run --locked python benchmark_svm.py
+uv run --locked python src/benchmark_svm.py
 ```
 
 Use the four features, pinned dataset, and calibrated VRS baseline from
@@ -181,7 +181,7 @@ The command reports scores and deltas for BO1 and BO3 as well as the pooled scor
 Run the comparison from `calibration` with the locked environment.
 
 ```sh
-uv run --locked python benchmark_coverage.py
+uv run --locked python src/benchmark_coverage.py
 ```
 
 The comparison fits the same shared VRS scale twice per fold. One fit uses
@@ -192,7 +192,7 @@ series at each of Austin, Budapest, and Cologne.
 To rebuild the included CSV and view the roster and match audit:
 
 ```sh
-uv run --locked python build_coverage.py --cache /tmp/cs2-major-coverage-sources
+uv run --locked python src/build_coverage.py --cache /tmp/cs2-major-coverage-sources
 ```
 
 The builder checks the full Swiss record before dropping results. It retains
@@ -231,14 +231,14 @@ Austin gain as a result to verify on a separate event.
 Run the dynamic rating benchmark from `calibration` with the locked environment:
 
 ```sh
-uv run --locked python benchmark_dynamic.py
+uv run --locked python src/benchmark_dynamic.py
 ```
 
-To rebuild `pre_major_activity.csv` from the pinned pre-Major Valve `live`
+To rebuild `data/pre_major_activity.csv` from the pinned pre-Major Valve `live`
 standings, per-team detail pages, and Liquipedia participant rosters:
 
 ```sh
-uv run --locked python build_dynamic_history.py --cache /tmp/cs2-major-dynamic-sources
+uv run --locked python src/build_dynamic_history.py --cache /tmp/cs2-major-dynamic-sources
 ```
 
 Each Major uses the latest Valve `live` snapshot strictly before its start date
